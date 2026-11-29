@@ -362,6 +362,7 @@ html.rv .track.in .copy>*:not(.emblem){opacity:1;transform:none}
 #hero .hero-ko .ln>span{display:block;transition:transform .9s cubic-bezier(.22,1,.36,1)}
 #hero .hero-ko .ln:nth-child(2)>span{transition-delay:.14s}
 #hero .hero-ko .hk{font-style:normal;background:linear-gradient(transparent 80%,color-mix(in srgb,var(--acc) 55%,transparent) 80%) no-repeat 0 0/0% 100%;transition:background-size .9s .7s cubic-bezier(.22,1,.36,1)}
+html.hero-snap #hero *{transition:none!important}
 html.hero-wait #hero .hero-ko .ln>span{transform:translateY(110%)}
 html.hero-go #hero .hero-ko .hk{background-size:100% 100%}
 html:not(.hero-wait) #hero .hero-ko .hk{background-size:100% 100%}
@@ -374,9 +375,7 @@ html:not(.hero-wait) #hero .hero-ko .hk{background-size:100% 100%}
 #hero .hero-stars{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #hero .hero-stars i{position:absolute;font-style:normal;line-height:1;transform:translate(-50%,-50%);color:var(--acc);opacity:.55}
 #hero .hero-stars i:nth-child(3n){color:var(--fg);--hi:.4}
-html.hero-wait #hero .hero-stars i{animation:none;opacity:0}
-#hero .hero-stars i{--hi:.9;animation:starIn .7s cubic-bezier(.2,.9,.3,1.3) var(--in,0s) backwards,starTw var(--d,6s) ease-in-out calc(var(--in,0s) + .7s) infinite}
-@keyframes starIn{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-40deg)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.6) rotate(0)}100%{opacity:.12;transform:translate(-50%,-50%) scale(.78)}}
+#hero .hero-stars i{--hi:.9;animation:starTw var(--d,6s) ease-in-out var(--dl,0s) infinite}
 #hero .hero-stars b{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;animation:starFl 1s ease-out 1 forwards}
 @keyframes starFl{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-30deg)}35%{opacity:.95;transform:translate(-50%,-50%) scale(1.15) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(25deg)}}
 @keyframes starTw{0%,100%{opacity:.12;transform:translate(-50%,-50%) scale(.78)}50%{opacity:var(--hi);transform:translate(-50%,-50%) scale(1.15)}}
@@ -1200,6 +1199,7 @@ requestAnimationFrame(frame);
     if (closing) return; closing = true; cancelAnimationFrame(raf);
     try { sessionStorage.setItem('miint-intro', '1'); } catch (e) {}
     const bg = getComputedStyle(intro).backgroundColor;
+    dispatchEvent(new Event('intro-scatter'));
     intro.classList.add('scatter'); ctx.clearRect(0, 0, W, H);
     const cols = Math.ceil(W / U), rows = Math.ceil(H / U), cells = [];
     const maxd = Math.hypot(W / 2, H / 2);
@@ -1208,10 +1208,8 @@ requestAnimationFrame(frame);
       cells.push({ x: c * U, y: r * U, dl: Math.random() * .3 + d * .28 });
     }
     const DUR = .34, TOTAL = .3 + .28 + DUR, ts = performance.now();
-    let sent = false;
     const step = now => {
       const t = (now - ts) / 1000;
-      if (!sent && t > .3) { sent = true; dispatchEvent(new Event('intro-scatter')); }
       ctx.clearRect(0, 0, W, H); ctx.fillStyle = bg;
       for (const c of cells) {
         const p = (t - c.dl) / DUR; if (p >= 1) continue;
@@ -2742,7 +2740,7 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   const wait = () => {
     const intro = document.getElementById('intro');
     if (!intro) { requestAnimationFrame(() => setTimeout(go, 120)); return; }
-    addEventListener('intro-scatter', () => setTimeout(go, 380), { once: true });
+    addEventListener('intro-scatter', () => { de.classList.add('hero-snap'); go(); setTimeout(() => de.classList.remove('hero-snap'), 150); }, { once: true });
     const mo = new MutationObserver(() => { if (!document.getElementById('intro')) { mo.disconnect(); setTimeout(go, 150); } });
     mo.observe(document.body, { childList: true });
     setTimeout(() => { mo.disconnect(); go(); }, 12000);
@@ -2827,7 +2825,7 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
       i.textContent = g; i.style.left = c[0] + 'px'; i.style.top = c[1] + 'px';
       i.style.fontSize = (g === '·' ? 34 : 14 + ((k * 7) % 11)) + 'px';
       i.style.setProperty('--d', (4.5 + ((k * 37) % 55) / 10).toFixed(1) + 's');      /* 별마다 4.5~10초로 서로 다른 속도 */
-      i.style.setProperty('--in', (.2 + k * .11 + rnd() * .25).toFixed(2) + 's');    /* 카피가 올라온 뒤 하나씩 팝 하고 나타남 */
+      i.style.setProperty('--dl', '-' + (((k * 53) % 90) / 10).toFixed(1) + 's');    /* 시작 위치도 제각각 */
       box.appendChild(i);
     });
   }
