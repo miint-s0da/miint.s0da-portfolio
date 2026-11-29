@@ -1239,12 +1239,16 @@ requestAnimationFrame(frame);
     const DUR = .34, TOTAL = .3 + .28 + DUR, ts = performance.now();
     const step = now => {
       const t = (now - ts) / 1000;
-      ctx.clearRect(0, 0, W, H); ctx.fillStyle = bg;
+      ctx.clearRect(0, 0, W, H);
+      const ac = acc(), tint = dark ? .16 : .22;
       for (const c of cells) {
         const p = (t - c.dl) / DUR; if (p >= 1) continue;
-        const k = p <= 0 ? 1 : 1 - p * p, s = U * k;
-        ctx.fillRect(c.x + (U - s) / 2, c.y + (U - s) / 2, s, s);
+        if (p <= 0) { ctx.globalAlpha = 1; ctx.fillStyle = bg; ctx.fillRect(c.x, c.y, U, U); continue; }
+        const k = 1 - p * p, s = U * k, x = c.x + (U - s) / 2, y = c.y + (U - s) / 2, al = 1 - p;
+        ctx.globalAlpha = al; ctx.fillStyle = bg; ctx.fillRect(x, y, s, s);          /* 줄어들면서 투명해지고 */
+        ctx.globalAlpha = al * tint * Math.min(1, p * 3); ctx.fillStyle = ac; ctx.fillRect(x, y, s, s);   /* 포인트색을 살짝 입힌다 */
       }
+      ctx.globalAlpha = 1;
       if (t < TOTAL + .05) requestAnimationFrame(step); else finish();
     };
     requestAnimationFrame(step);
