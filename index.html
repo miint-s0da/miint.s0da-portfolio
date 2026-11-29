@@ -302,8 +302,14 @@ footer{position:relative;z-index:2;padding:56px max(24px,env(safe-area-inset-lef
 #intro{position:fixed;inset:0;z-index:100;background-color:rgb(var(--bgv));background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:64px 64px;color:var(--fg);display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s}
 #intro.out{opacity:0;visibility:hidden}
 .in-box{position:relative;width:fit-content;max-width:92vw;padding:0 24px;text-align:center}
-.in-sym{display:block;width:min(46vw,190px);height:auto;margin:0 auto 26px;overflow:visible;clip-path:inset(-20% 100% -20% -20%);animation:inSymReveal 1.2s .25s cubic-bezier(.65,0,.25,1) forwards}
-@keyframes inSymReveal{to{clip-path:inset(-20% -20% -20% -20%)}}
+.in-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.in-symwrap{position:relative;width:min(46vw,190px);margin:0 auto 26px}
+.in-sym{display:block;width:100%;height:auto;overflow:visible;clip-path:circle(0% at 49% 54%);animation:inSymBloom 1.5s .2s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes inSymBloom{to{clip-path:circle(80% at 49% 54%)}}
+.in-spark{position:absolute;left:92%;top:10%;width:30%;height:auto;opacity:0;transform:translate(-50%,-50%) scale(0);animation:inSpark 1s 1.5s ease-out forwards;pointer-events:none}
+@keyframes inSpark{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-35deg)}40%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5) rotate(20deg)}}
+#intro.scatter{background-image:none;background-color:transparent;transition:none}
+#intro.scatter .in-box,#intro.scatter .in-skip{opacity:0;transition:opacity .25s}
 .in-name{margin:0 auto;font:800 clamp(3.2rem,min(10vw,84px),9rem)/.92 var(--f-display);letter-spacing:-.04em;white-space:nowrap}
 .in-name span{color:var(--acc)}
 .in-list{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:12px;justify-items:center}
@@ -357,6 +363,11 @@ html.rv .track.in .copy>*:not(.emblem){opacity:1;transform:none}
 #hero .hero-ko .hk{font-style:normal;background:linear-gradient(transparent 80%,color-mix(in srgb,var(--acc) 55%,transparent) 80%) no-repeat 0 0/0% 100%;transition:background-size .9s .7s cubic-bezier(.22,1,.36,1)}
 html.hero-wait #hero .hero-ko .ln>span{transform:translateY(110%)}
 html.hero-go #hero .hero-ko .hk{background-size:100% 100%}
+#hero .hero-ko{position:relative}
+#hero .hk-spark{position:absolute;left:0;top:0;width:.5em;height:.5em;margin:-.1em 0 0 -.2em;opacity:0;transform:scale(0) rotate(-40deg);pointer-events:none}
+html.hero-go #hero .hk-spark{animation:hkSpark 1.1s 1.25s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes hkSpark{0%{opacity:0;transform:scale(0) rotate(-40deg)}45%{opacity:1;transform:scale(1.25) rotate(0)}100%{opacity:.9;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){#hero .hk-spark{opacity:.9;transform:none;animation:none}}
 html:not(.hero-wait) #hero .hero-ko .hk{background-size:100% 100%}
 @media(prefers-reduced-motion:reduce){html.hero-wait #hero .hero-ko .ln>span{transform:none}#hero .hero-ko .hk{background-size:100% 100%;transition:none}}
 #hero .hero-sub{margin:-6px 0 0;padding-bottom:clamp(30px,min(6vw,9svh),90px);font-size:15px;line-height:1.7;color:var(--mut);word-break:keep-all;max-width:560px}
@@ -490,7 +501,7 @@ html.live-shapes .emblem{visibility:hidden}
 <!-- Shape layers: 뒤(글자 아래) / 앞(글자 위) -->
 <div id="intro" aria-label="인트로">
   <div class="in-box">
-    <svg class="in-sym" viewBox="0 0 773 536" aria-hidden="true" focusable="false"><use href="#symP" style="fill:url(#symG)"/></svg>
+    <div class="in-symwrap"><svg class="in-sym" viewBox="0 0 773 536" aria-hidden="true" focusable="false"><use href="#symP" style="fill:url(#symG)"/></svg><svg class="in-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0l2.1 9.9L24 12l-9.9 2.1L12 24l-2.1-9.9L0 12l9.9-2.1z" fill="#FF6FD2"/></svg></div>
     <div class="in-name">miint<span>.s0da</span></div>
     <ul class="in-list">
       <li>UNI+ON</li>
@@ -558,7 +569,7 @@ html.live-shapes .emblem{visibility:hidden}
 
   <div class="wrap kin">
     <p class="hero-en"><span id="t1">VISUAL WORLDS</span> <span id="t2">IN MOTION</span><br><span id="t3">SYSTEMS &amp; CODE.</span><span class="ko-sub">움직이는 비주얼 월드 · 시스템과 코드</span></p>
-    <h1 class="hero-ko"><span class="ln"><span>생각을 시각 언어로,</span></span><span class="ln"><span><em class="hk">움직이는 웹</em>으로.</span></span></h1>
+    <h1 class="hero-ko"><span class="ln"><span>생각을 시각 언어로,</span></span><span class="ln"><span><em class="hk">움직이는 웹</em>으로.</span></span><svg class="hk-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0l2.1 9.9L24 12l-9.9 2.1L12 24l-2.1-9.9L0 12l9.9-2.1z" fill="#FF6FD2"/></svg></h1>
     <p class="hero-sub">디자인과 이야기, 기술과 감성을 연결해 경험이 머무는 비주얼 월드를 만듭니다.</p>
     <ul class="hero-tags" aria-label="가능한 작업"><li>WEB DESIGN</li><li>BRANDING</li><li>ILLUSTRATION</li><li>UI/UX</li><li>MOTION</li><li>IP</li></ul>
   </div>
@@ -1137,17 +1148,80 @@ requestAnimationFrame(frame);
   const intro = document.getElementById('intro'); if (!intro) return;
   let seen = false; try { seen = sessionStorage.getItem('miint-intro') === '1'; } catch (e) {}
   if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); return; }
+  const root = document.documentElement, U = 64;
+  const cv = document.createElement('canvas'); cv.className = 'in-fx'; cv.setAttribute('aria-hidden', 'true');
+  intro.insertBefore(cv, intro.firstChild);
+  const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+  const size = () => { W = intro.clientWidth; H = intro.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const acc = () => root.style.getPropertyValue('--acc') || getComputedStyle(root).getPropertyValue('--acc') || '#2F5BFF';
+  const sym = intro.querySelector('.in-sym').getBoundingClientRect();
+  const ox = sym.left + sym.width * .49, oy = sym.top + sym.height * .54;
+  const dark = root.dataset.theme !== 'light';
+  const AMP = dark ? .13 : .10;
+  const t0 = performance.now();
+  let closing = false, raf = 0;
+
+  /* 심볼이 그려지는 동안, 그 주변 격자 칸이 물결처럼 켜졌다 꺼진다 */
+  const ripple = now => {
+    if (closing) return;
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    if (t < 3.2) {
+      ctx.fillStyle = acc();
+      const fade = t < 1.6 ? 1 : Math.max(0, (3.0 - t) / 1.4);
+      const r1 = (t - .15) * 560, r2 = (t - 1.55) * 430;
+      for (let y = 0; y < H; y += U) for (let x = 0; x < W; x += U) {
+        const d = Math.hypot(x + U / 2 - ox, y + U / 2 - oy);
+        let i = Math.exp(-(((d - r1) / 120) ** 2));
+        if (t > 1.55) i += .55 * Math.exp(-(((d - r2) / 110) ** 2));
+        i += .35 * Math.exp(-((d / 150) ** 2)) * Math.min(1, t / .8);
+        const a = AMP * Math.min(1, i) * fade;
+        if (a < .004) continue;
+        ctx.globalAlpha = a; ctx.fillRect(x + 1, y + 1, U - 1, U - 1);
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(ripple);
+    } else ctx.clearRect(0, 0, W, H);
+  };
+  raf = requestAnimationFrame(ripple);
+
   const lis = [...intro.querySelectorAll('.in-list li')], year = intro.querySelector('.in-year');
   lis.forEach((li, k) => setTimeout(() => li.classList.add('on'), 900 + k * 350));
   setTimeout(() => year.classList.add('on'), 2200);
+
+  const finish = () => { cancelAnimationFrame(raf); intro.remove(); dispatchEvent(new Event('resize')); };
+  /* 사라질 때: 격자 칸이 하나씩 작아지며 흩어지고 메인 화면이 드러난다 */
   const close = () => {
-    intro.classList.add('out');
-    setTimeout(() => { intro.remove(); dispatchEvent(new Event('resize')); }, 800);
+    if (closing) return; closing = true; cancelAnimationFrame(raf);
     try { sessionStorage.setItem('miint-intro', '1'); } catch (e) {}
+    const bg = getComputedStyle(intro).backgroundColor;
+    intro.classList.add('scatter'); ctx.clearRect(0, 0, W, H);
+    const cols = Math.ceil(W / U), rows = Math.ceil(H / U), cells = [];
+    const maxd = Math.hypot(W / 2, H / 2);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const d = Math.hypot(c * U + U / 2 - W / 2, r * U + U / 2 - H / 2) / maxd;
+      cells.push({ x: c * U, y: r * U, dl: Math.random() * .3 + d * .28 });
+    }
+    const DUR = .34, TOTAL = .3 + .28 + DUR, ts = performance.now();
+    let sent = false;
+    const step = now => {
+      const t = (now - ts) / 1000;
+      if (!sent && t > .3) { sent = true; dispatchEvent(new Event('intro-scatter')); }
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = bg;
+      for (const c of cells) {
+        const p = (t - c.dl) / DUR; if (p >= 1) continue;
+        const k = p <= 0 ? 1 : 1 - p * p, s = U * k;
+        ctx.fillRect(c.x + (U - s) / 2, c.y + (U - s) / 2, s, s);
+      }
+      if (t < TOTAL + .05) requestAnimationFrame(step); else finish();
+    };
+    requestAnimationFrame(step);
   };
   setTimeout(close, 3800);
-  /* 안전장치: 타이머가 늦어져도 7초 뒤에는 인트로를 반드시 제거 */
-  setTimeout(() => { const el = document.getElementById('intro'); if (el) { el.remove(); try { sessionStorage.setItem('miint-intro', '1'); } catch (e) {} } }, 7000);
+  /* 안전장치: 어떤 이유로든 8초 뒤에는 인트로를 반드시 제거 */
+  setTimeout(() => { const el = document.getElementById('intro'); if (el) { try { sessionStorage.setItem('miint-intro', '1'); } catch (e) {} finish(); } }, 8000);
   document.getElementById('inSkip').addEventListener('click', close);
 })();
 
@@ -2663,6 +2737,7 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   const wait = () => {
     const intro = document.getElementById('intro');
     if (!intro) { requestAnimationFrame(() => setTimeout(go, 120)); return; }
+    addEventListener('intro-scatter', () => setTimeout(go, 380), { once: true });
     const mo = new MutationObserver(() => { if (!document.getElementById('intro')) { mo.disconnect(); setTimeout(go, 150); } });
     mo.observe(document.body, { childList: true });
     setTimeout(() => { mo.disconnect(); go(); }, 12000);
@@ -2791,6 +2866,58 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(upd); }, { passive: true });
   b.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
   upd();
+})();
+</script>
+<script>
+/* 히어로: 커서 주변 격자 칸이 은은하게 밝아졌다 사라짐 (마우스가 있는 화면에서만) */
+(() => {
+  const sp = document.querySelector('#hero .hk-spark'), hk = document.querySelector('#hero .hk'), ko = document.querySelector('#hero .hero-ko');
+  if (!sp || !hk || !ko) return;
+  const place = () => {
+    const a = hk.getBoundingClientRect(), b = ko.getBoundingClientRect();
+    if (!a.width) return;
+    sp.style.left = (a.right - b.left) + 'px'; sp.style.top = (a.top - b.top) + 'px';
+  };
+  place(); addEventListener('resize', place); addEventListener('load', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  setTimeout(place, 1200);
+})();
+</script>
+<script>
+(() => {
+  if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const U = 64, root = document.documentElement;
+  const cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1';
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0, cols = 0, rows = 0, heat = new Float32Array(0), raf = 0, mx = -999, my = -999;
+  const size = () => { W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); cols = Math.ceil(W / U) + 1; rows = Math.ceil(H / U) + 2; heat = new Float32Array(cols * rows); };
+  size(); addEventListener('resize', size);
+  const acc = () => root.style.getPropertyValue('--acc') || '#2F5BFF';
+  let last = 0;
+  const loop = now => {
+    const off = scrollY % U, vis = Math.max(0, 1 - scrollY / (innerHeight * .8));
+    ctx.clearRect(0, 0, W, H);
+    let any = false;
+    if (vis > .02) {
+      ctx.fillStyle = acc();
+      const gx = Math.floor(mx / U), gy = Math.floor((my + off) / U);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const idx = r * cols + c; let h = heat[idx];
+        if (mx > -900) { const d = Math.hypot(c - gx - .0, r - gy - .0); if (d < 2.6) h = Math.max(h, (1 - d / 2.6) * .9); }
+        h *= .93; if (h < .01) h = 0; heat[idx] = h;
+        if (h > 0) { any = true; ctx.globalAlpha = h * .14 * vis; ctx.fillRect(c * U + 1, r * U - off + 1, U - 1, U - 1); }
+      }
+      ctx.globalAlpha = 1;
+    }
+    raf = any || (mx > -900 && now - last < 300) ? requestAnimationFrame(loop) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; last = performance.now(); kick(); }, { passive: true });
+  document.addEventListener('pointerleave', () => { mx = my = -999; }, { passive: true });
+  addEventListener('scroll', kick, { passive: true });
 })();
 </script>
 </body>
