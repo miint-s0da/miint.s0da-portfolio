@@ -273,7 +273,16 @@ footer{position:relative;z-index:2;padding:56px max(24px,env(safe-area-inset-lef
 .foot-in small{display:block;margin-top:8px;font:400 11px/1.6 var(--f-mono);color:var(--mut);letter-spacing:.04em}
 .foot-in{position:relative;flex-direction:column;align-items:stretch;gap:44px}
 .fb-en{margin:0;font:800 clamp(2.6rem,8vw,7.2rem)/1 var(--f-display);letter-spacing:-.012em;text-transform:uppercase}
-.fb-en span{color:var(--acc)}
+.fb-en .fl{display:block;overflow:hidden;padding-bottom:.08em}
+.fb-en .fl>span{display:block}
+.fb-en .fl.acc>span{color:var(--acc)}
+/* 푸터 카피: 히어로 카피와 같은 방식으로 아래에서 올라옴 (화면에 들어올 때마다) */
+html.rv-foot .foot-big:not(.in) .fb-en .fl>span{transform:translateY(110%)}
+html.rv-foot .foot-big .fb-en .fl>span{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+html.rv-foot .foot-big .fb-en .fl:nth-child(2)>span{transition-delay:.14s}
+html.rv-foot .foot-big .fb-en .fl:nth-child(3)>span{transition-delay:.28s}
+html.rv-foot .foot-big:not(.in) .fb-ko{opacity:0;transform:translateY(14px)}
+html.rv-foot .foot-big .fb-ko{transition:opacity .8s .5s ease,transform .9s .5s cubic-bezier(.22,1,.36,1)}
 .fb-ko{margin:22px 0 0;max-width:560px;font-size:15px;line-height:1.75;color:var(--mut);word-break:keep-all}
 .foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding-top:28px;border-top:1px solid var(--line)}
 .foot-row small{margin:0}
@@ -714,7 +723,7 @@ html.live-shapes .emblem{visibility:hidden}
 <footer>
   <div class="foot-in">
     <div class="foot-big">
-      <p class="fb-en">VISUAL WORLDS<br>IN MOTION.<br><span>SYSTEMS &amp; CODE.</span></p>
+      <p class="fb-en"><span class="fl"><span>VISUAL WORLDS</span></span><span class="fl"><span>IN MOTION.</span></span><span class="fl acc"><span>SYSTEMS &amp; CODE.</span></span></p>
       <p class="fb-ko">디자인과 이야기, 기술과 감성을 연결해 경험이 머무는 비주얼 월드를 만듭니다.</p>
     </div>
     <div class="foot-row">
@@ -2888,6 +2897,15 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(upd); }, { passive: true });
   b.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
   upd();
+})();
+</script>
+<script>
+/* 푸터 카피 등장: 화면에 들어올 때마다 아래에서 올라옴 */
+(() => {
+  const fb = document.querySelector('.foot-big');
+  if (!fb || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('rv-foot');
+  new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .45 }).observe(fb);
 })();
 </script>
 </body>
