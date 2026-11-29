@@ -1148,9 +1148,6 @@ requestAnimationFrame(frame);
   let seen = false; try { seen = sessionStorage.getItem('miint-intro') === '1'; } catch (e) {}
   if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); return; }
   const root = document.documentElement, U = 64;
-  /* 인트로를 다시 본 뒤에는 푸터가 아니라 맨 위(히어로)로 */
-  let goTop = false; try { goTop = sessionStorage.getItem('miint-top') === '1'; sessionStorage.removeItem('miint-top'); } catch (e) {}
-  if (goTop) { try { history.scrollRestoration = 'manual'; } catch (e) {} const top0 = () => scrollTo(0, 0); top0(); addEventListener('load', top0); setTimeout(top0, 60); setTimeout(top0, 400); setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (e) {} }, 1500); }
   const cv = document.createElement('canvas'); cv.className = 'in-fx'; cv.setAttribute('aria-hidden', 'true');
   intro.insertBefore(cv, intro.firstChild);
   const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2676,9 +2673,7 @@ window.addEventListener(&#x27;message&#x27;,function(e){
 <script>
 /* 인트로 다시 보기: 저장된 방문 표시를 지우고 새로고침하면 인트로가 다시 재생됩니다 */
 document.querySelector('.intro-replay').addEventListener('click', function(){
-  try { sessionStorage.removeItem('miint-intro'); sessionStorage.setItem('miint-top', '1'); } catch(e) {}
-  try { history.scrollRestoration = 'manual'; } catch(e) {}
-  scrollTo(0, 0);
+  try { sessionStorage.removeItem('miint-intro'); } catch(e) {}
   location.reload();
 });
 </script>
