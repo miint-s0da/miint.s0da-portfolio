@@ -362,7 +362,6 @@ html.rv .track.in .copy>*:not(.emblem){opacity:1;transform:none}
 #hero .hero-ko .ln>span{display:block;transition:transform .9s cubic-bezier(.22,1,.36,1)}
 #hero .hero-ko .ln:nth-child(2)>span{transition-delay:.14s}
 #hero .hero-ko .hk{font-style:normal;background:linear-gradient(transparent 80%,color-mix(in srgb,var(--acc) 55%,transparent) 80%) no-repeat 0 0/0% 100%;transition:background-size .9s .7s cubic-bezier(.22,1,.36,1)}
-html.hero-snap #hero *{transition:none!important}
 html.hero-wait #hero .hero-ko .ln>span{transform:translateY(110%)}
 html.hero-go #hero .hero-ko .hk{background-size:100% 100%}
 html:not(.hero-wait) #hero .hero-ko .hk{background-size:100% 100%}
@@ -376,10 +375,8 @@ html:not(.hero-wait) #hero .hero-ko .hk{background-size:100% 100%}
 #hero .hero-stars i{position:absolute;font-style:normal;line-height:1;transform:translate(-50%,-50%);color:var(--acc);opacity:.55}
 #hero .hero-stars i:nth-child(3n){color:var(--fg);--hi:.4}
 #hero .hero-stars i{--hi:.9;animation:starTw var(--d,6s) ease-in-out var(--dl,0s) infinite}
-#hero .hero-stars b{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;animation:starFl 1s ease-out 1 forwards}
-@keyframes starFl{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-30deg)}35%{opacity:.95;transform:translate(-50%,-50%) scale(1.15) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(25deg)}}
 @keyframes starTw{0%,100%{opacity:.12;transform:translate(-50%,-50%) scale(.78)}50%{opacity:var(--hi);transform:translate(-50%,-50%) scale(1.15)}}
-@media(prefers-reduced-motion:reduce){#hero .hero-stars i{animation:none;opacity:.5}#hero .hero-stars b{display:none}}
+@media(prefers-reduced-motion:reduce){#hero .hero-stars i{animation:none;opacity:.5}}
 @media(max-width:819px){#hero .hero-stars{display:none}}
 /* 히어로 정리: 영문 타이틀은 작게 왼쪽, 한글 문구를 크게 */
 @media(max-width:819px){.pill-en{display:none}}
@@ -1148,6 +1145,9 @@ requestAnimationFrame(frame);
   let seen = false; try { seen = sessionStorage.getItem('miint-intro') === '1'; } catch (e) {}
   if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); return; }
   const root = document.documentElement, U = 64;
+  /* 인트로를 다시 본 뒤에는 푸터가 아니라 맨 위(히어로)로 */
+  let goTop = false; try { goTop = sessionStorage.getItem('miint-top') === '1'; sessionStorage.removeItem('miint-top'); } catch (e) {}
+  if (goTop) { try { history.scrollRestoration = 'manual'; } catch (e) {} const top0 = () => scrollTo(0, 0); top0(); addEventListener('load', top0); setTimeout(top0, 60); setTimeout(top0, 400); setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (e) {} }, 1500); }
   const cv = document.createElement('canvas'); cv.className = 'in-fx'; cv.setAttribute('aria-hidden', 'true');
   intro.insertBefore(cv, intro.firstChild);
   const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1190,13 +1190,36 @@ requestAnimationFrame(frame);
   lis.forEach((li, k) => setTimeout(() => li.classList.add('on'), 900 + k * 350));
   setTimeout(() => year.classList.add('on'), 2200);
 
+  /* 인트로의 격자 물결이 히어로 배경으로 이어진다: 같은 중심에서 더 크게 퍼지며 사라짐 */
+  const heroRipple = () => {
+    const hv = document.createElement('canvas'); hv.setAttribute('aria-hidden', 'true');
+    hv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1';
+    document.body.appendChild(hv);
+    const hx = hv.getContext('2d'), w = innerWidth, h = innerHeight;
+    hv.width = Math.round(w * dpr); hv.height = Math.round(h * dpr); hx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const ts = performance.now(), maxd = Math.hypot(w, h), dur = (maxd + 260) / 620 + .5;
+    const fr = now => {
+      const t = (now - ts) / 1000; hx.clearRect(0, 0, w, h);
+      if (t > dur) { hv.remove(); return; }
+      hx.fillStyle = acc();
+      const r = t * 620, fade = Math.max(0, 1 - t / dur * .55);
+      for (let y = 0; y < h; y += U) for (let x = 0; x < w; x += U) {
+        const d = Math.hypot(x + U / 2 - ox, y + U / 2 - oy);
+        const i = Math.exp(-(((d - r) / 130) ** 2)), a = AMP * i * fade;
+        if (a < .004) continue;
+        hx.globalAlpha = a; hx.fillRect(x + 1, y + 1, U - 1, U - 1);
+      }
+      hx.globalAlpha = 1; requestAnimationFrame(fr);
+    };
+    requestAnimationFrame(fr);
+  };
   const finish = () => { cancelAnimationFrame(raf); intro.remove(); dispatchEvent(new Event('resize')); };
   /* 사라질 때: 격자 칸이 하나씩 작아지며 흩어지고 메인 화면이 드러난다 */
   const close = () => {
     if (closing) return; closing = true; cancelAnimationFrame(raf);
     try { sessionStorage.setItem('miint-intro', '1'); } catch (e) {}
     const bg = getComputedStyle(intro).backgroundColor;
-    dispatchEvent(new Event('intro-scatter'));
+    heroRipple();
     intro.classList.add('scatter'); ctx.clearRect(0, 0, W, H);
     const cols = Math.ceil(W / U), rows = Math.ceil(H / U), cells = [];
     const maxd = Math.hypot(W / 2, H / 2);
@@ -2673,7 +2696,9 @@ window.addEventListener(&#x27;message&#x27;,function(e){
 <script>
 /* 인트로 다시 보기: 저장된 방문 표시를 지우고 새로고침하면 인트로가 다시 재생됩니다 */
 document.querySelector('.intro-replay').addEventListener('click', function(){
-  try { sessionStorage.removeItem('miint-intro'); } catch(e) {}
+  try { sessionStorage.removeItem('miint-intro'); sessionStorage.setItem('miint-top', '1'); } catch(e) {}
+  try { history.scrollRestoration = 'manual'; } catch(e) {}
+  scrollTo(0, 0);
   location.reload();
 });
 </script>
@@ -2735,7 +2760,6 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   const wait = () => {
     const intro = document.getElementById('intro');
     if (!intro) { requestAnimationFrame(() => setTimeout(go, 120)); return; }
-    addEventListener('intro-scatter', () => { de.classList.add('hero-snap'); go(); setTimeout(() => de.classList.remove('hero-snap'), 150); }, { once: true });
     const mo = new MutationObserver(() => { if (!document.getElementById('intro')) { mo.disconnect(); setTimeout(go, 150); } });
     mo.observe(document.body, { childList: true });
     setTimeout(() => { mo.disconnect(); go(); }, 12000);
@@ -2828,22 +2852,6 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   addEventListener('resize', build);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   addEventListener('load', build);
-  /* 가끔 별 하나가 번쩍 */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const de = document.documentElement;
-    const flash = () => {
-      setTimeout(flash, 3200 + Math.random() * 2800);
-      if (document.hidden || innerWidth < 820 || scrollY > innerHeight * .8 || !de.classList.contains('hero-go')) return;
-      const st = [...box.querySelectorAll('i')].filter(e => e.textContent !== '·'); if (!st.length) return;
-      const s0 = st[(Math.random() * st.length) | 0];
-      const b = document.createElement('b');
-      b.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 0l2.1 9.9L24 12l-9.9 2.1L12 24l-2.1-9.9L0 12l9.9-2.1z" fill="currentColor"/></svg>';
-      b.style.left = s0.style.left; b.style.top = s0.style.top; b.style.color = getComputedStyle(s0).color;
-      b.addEventListener('animationend', () => b.remove());
-      box.appendChild(b);
-    };
-    setTimeout(flash, 5200);
-  }
 })();
 </script>
 <script>
