@@ -211,7 +211,8 @@ header.top{
    ABOUT BRIDGE
    ========================================================= */
 #about{position:relative;z-index:2;padding:96px max(24px,env(safe-area-inset-left)) 104px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--fg) 4%,transparent)}
-.sym6{position:relative;height:150px;margin:0 auto 56px;max-width:1280px}
+@media(min-width:820px){#about{padding-top:clamp(48px,7vh,76px)}}
+.sym6{position:relative;height:120px;margin:0 auto 44px;max-width:1280px}
 .sym6 small{position:absolute;left:0;right:0;bottom:0;text-align:center;font:500 12px/1 var(--f-sans);letter-spacing:.04em;color:var(--mut)}
 .about-grid{display:grid;gap:48px;grid-template-columns:1fr;align-items:center}
 @media(min-width:1000px){.about-grid{grid-template-columns:6fr 5fr;gap:56px;align-items:stretch}}
@@ -363,11 +364,6 @@ html.rv .track.in .copy>*:not(.emblem){opacity:1;transform:none}
 #hero .hero-ko .hk{font-style:normal;background:linear-gradient(transparent 80%,color-mix(in srgb,var(--acc) 55%,transparent) 80%) no-repeat 0 0/0% 100%;transition:background-size .9s .7s cubic-bezier(.22,1,.36,1)}
 html.hero-wait #hero .hero-ko .ln>span{transform:translateY(110%)}
 html.hero-go #hero .hero-ko .hk{background-size:100% 100%}
-#hero .hero-ko{position:relative}
-#hero .hk-spark{position:absolute;left:0;top:0;width:.5em;height:.5em;margin:-.1em 0 0 -.2em;opacity:0;transform:scale(0) rotate(-40deg);pointer-events:none}
-html.hero-go #hero .hk-spark{animation:hkSpark 1.1s 1.25s cubic-bezier(.2,.9,.3,1.3) both}
-@keyframes hkSpark{0%{opacity:0;transform:scale(0) rotate(-40deg)}45%{opacity:1;transform:scale(1.25) rotate(0)}100%{opacity:.9;transform:scale(1) rotate(0)}}
-@media(prefers-reduced-motion:reduce){#hero .hk-spark{opacity:.9;transform:none;animation:none}}
 html:not(.hero-wait) #hero .hero-ko .hk{background-size:100% 100%}
 @media(prefers-reduced-motion:reduce){html.hero-wait #hero .hero-ko .ln>span{transform:none}#hero .hero-ko .hk{background-size:100% 100%;transition:none}}
 #hero .hero-sub{margin:-6px 0 0;padding-bottom:clamp(30px,min(6vw,9svh),90px);font-size:15px;line-height:1.7;color:var(--mut);word-break:keep-all;max-width:560px}
@@ -378,9 +374,13 @@ html:not(.hero-wait) #hero .hero-ko .hk{background-size:100% 100%}
 #hero .hero-stars{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #hero .hero-stars i{position:absolute;font-style:normal;line-height:1;transform:translate(-50%,-50%);color:var(--acc);opacity:.55}
 #hero .hero-stars i:nth-child(3n){color:var(--fg);--hi:.4}
-#hero .hero-stars i{--hi:.9;animation:starTw var(--d,6s) ease-in-out var(--dl,0s) infinite}
+html.hero-wait #hero .hero-stars i{animation:none;opacity:0}
+#hero .hero-stars i{--hi:.9;animation:starIn .7s cubic-bezier(.2,.9,.3,1.3) var(--in,0s) backwards,starTw var(--d,6s) ease-in-out calc(var(--in,0s) + .7s) infinite}
+@keyframes starIn{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-40deg)}55%{opacity:1;transform:translate(-50%,-50%) scale(1.6) rotate(0)}100%{opacity:.12;transform:translate(-50%,-50%) scale(.78)}}
+#hero .hero-stars b{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;animation:starFl 1s ease-out 1 forwards}
+@keyframes starFl{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-30deg)}35%{opacity:.95;transform:translate(-50%,-50%) scale(1.15) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(25deg)}}
 @keyframes starTw{0%,100%{opacity:.12;transform:translate(-50%,-50%) scale(.78)}50%{opacity:var(--hi);transform:translate(-50%,-50%) scale(1.15)}}
-@media(prefers-reduced-motion:reduce){#hero .hero-stars i{animation:none;opacity:.5}}
+@media(prefers-reduced-motion:reduce){#hero .hero-stars i{animation:none;opacity:.5}#hero .hero-stars b{display:none}}
 @media(max-width:819px){#hero .hero-stars{display:none}}
 /* 히어로 정리: 영문 타이틀은 작게 왼쪽, 한글 문구를 크게 */
 @media(max-width:819px){.pill-en{display:none}}
@@ -569,7 +569,7 @@ html.live-shapes .emblem{visibility:hidden}
 
   <div class="wrap kin">
     <p class="hero-en"><span id="t1">VISUAL WORLDS</span> <span id="t2">IN MOTION</span><br><span id="t3">SYSTEMS &amp; CODE.</span><span class="ko-sub">움직이는 비주얼 월드 · 시스템과 코드</span></p>
-    <h1 class="hero-ko"><span class="ln"><span>생각을 시각 언어로,</span></span><span class="ln"><span><em class="hk">움직이는 웹</em>으로.</span></span><svg class="hk-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0l2.1 9.9L24 12l-9.9 2.1L12 24l-2.1-9.9L0 12l9.9-2.1z" fill="#FF6FD2"/></svg></h1>
+    <h1 class="hero-ko"><span class="ln"><span>생각을 시각 언어로,</span></span><span class="ln"><span><em class="hk">움직이는 웹</em>으로.</span></span></h1>
     <p class="hero-sub">디자인과 이야기, 기술과 감성을 연결해 경험이 머무는 비주얼 월드를 만듭니다.</p>
     <ul class="hero-tags" aria-label="가능한 작업"><li>WEB DESIGN</li><li>BRANDING</li><li>ILLUSTRATION</li><li>UI/UX</li><li>MOTION</li><li>IP</li></ul>
   </div>
@@ -853,7 +853,7 @@ function boxFor(i) {
     }
     return { cx: w * .8, cy: h * .45, S: 360 };
   }
-  if (i === 4) { const r = sym6.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 - 20, S: Math.min(r.width, isMob() ? 340 : 560) }; }
+  if (i === 4) { const r = sym6.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 - 20, S: Math.min(r.width, isMob() ? 340 : 360) }; }
   if (i >= 1 && i <= 3) { const e = document.querySelector('#p' + i + ' .emblem'); if (e) { const r = e.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, S: r.width }; } }
   if (isMob()) return { cx: w / 2, cy: h * .26, S: Math.min(w * .7, h * .32) };
   return { cx: w * .70, cy: h * .53, S: Math.min(w * .46, h * .78) };
@@ -1149,6 +1149,9 @@ requestAnimationFrame(frame);
   let seen = false; try { seen = sessionStorage.getItem('miint-intro') === '1'; } catch (e) {}
   if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); return; }
   const root = document.documentElement, U = 64;
+  /* 인트로를 다시 본 뒤에는 푸터가 아니라 맨 위(히어로)로 */
+  let goTop = false; try { goTop = sessionStorage.getItem('miint-top') === '1'; sessionStorage.removeItem('miint-top'); } catch (e) {}
+  if (goTop) { try { history.scrollRestoration = 'manual'; } catch (e) {} const top0 = () => scrollTo(0, 0); top0(); addEventListener('load', top0); setTimeout(top0, 60); setTimeout(top0, 400); setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch (e) {} }, 1500); }
   const cv = document.createElement('canvas'); cv.className = 'in-fx'; cv.setAttribute('aria-hidden', 'true');
   intro.insertBefore(cv, intro.firstChild);
   const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2675,7 +2678,9 @@ window.addEventListener(&#x27;message&#x27;,function(e){
 <script>
 /* 인트로 다시 보기: 저장된 방문 표시를 지우고 새로고침하면 인트로가 다시 재생됩니다 */
 document.querySelector('.intro-replay').addEventListener('click', function(){
-  try { sessionStorage.removeItem('miint-intro'); } catch(e) {}
+  try { sessionStorage.removeItem('miint-intro'); sessionStorage.setItem('miint-top', '1'); } catch(e) {}
+  try { history.scrollRestoration = 'manual'; } catch(e) {}
+  scrollTo(0, 0);
   location.reload();
 });
 </script>
@@ -2822,7 +2827,7 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
       i.textContent = g; i.style.left = c[0] + 'px'; i.style.top = c[1] + 'px';
       i.style.fontSize = (g === '·' ? 34 : 14 + ((k * 7) % 11)) + 'px';
       i.style.setProperty('--d', (4.5 + ((k * 37) % 55) / 10).toFixed(1) + 's');      /* 별마다 4.5~10초로 서로 다른 속도 */
-      i.style.setProperty('--dl', '-' + (((k * 53) % 90) / 10).toFixed(1) + 's');    /* 시작 위치도 제각각 */
+      i.style.setProperty('--in', (.2 + k * .11 + rnd() * .25).toFixed(2) + 's');    /* 카피가 올라온 뒤 하나씩 팝 하고 나타남 */
       box.appendChild(i);
     });
   }
@@ -2830,6 +2835,22 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   addEventListener('resize', build);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   addEventListener('load', build);
+  /* 가끔 별 하나가 번쩍 */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const de = document.documentElement;
+    const flash = () => {
+      setTimeout(flash, 3200 + Math.random() * 2800);
+      if (document.hidden || innerWidth < 820 || scrollY > innerHeight * .8 || !de.classList.contains('hero-go')) return;
+      const st = [...box.querySelectorAll('i')].filter(e => e.textContent !== '·'); if (!st.length) return;
+      const s0 = st[(Math.random() * st.length) | 0];
+      const b = document.createElement('b');
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 0l2.1 9.9L24 12l-9.9 2.1L12 24l-2.1-9.9L0 12l9.9-2.1z" fill="currentColor"/></svg>';
+      b.style.left = s0.style.left; b.style.top = s0.style.top; b.style.color = getComputedStyle(s0).color;
+      b.addEventListener('animationend', () => b.remove());
+      box.appendChild(b);
+    };
+    setTimeout(flash, 5200);
+  }
 })();
 </script>
 <script>
@@ -2866,21 +2887,6 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(upd); }, { passive: true });
   b.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
   upd();
-})();
-</script>
-<script>
-/* 히어로: 별 반짝임을 강조 문구 오른쪽 위에 맞춰 둠 */
-(() => {
-  const sp = document.querySelector('#hero .hk-spark'), hk = document.querySelector('#hero .hk'), ko = document.querySelector('#hero .hero-ko');
-  if (!sp || !hk || !ko) return;
-  const place = () => {
-    const a = hk.getBoundingClientRect(), b = ko.getBoundingClientRect();
-    if (!a.width) return;
-    sp.style.left = (a.right - b.left) + 'px'; sp.style.top = (a.top - b.top) + 'px';
-  };
-  place(); addEventListener('resize', place); addEventListener('load', place);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
-  setTimeout(place, 1200);
 })();
 </script>
 </body>
