@@ -2869,7 +2869,7 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
 })();
 </script>
 <script>
-/* 히어로: 커서 주변 격자 칸이 은은하게 밝아졌다 사라짐 (마우스가 있는 화면에서만) */
+/* 히어로: 별 반짝임을 강조 문구 오른쪽 위에 맞춰 둠 */
 (() => {
   const sp = document.querySelector('#hero .hk-spark'), hk = document.querySelector('#hero .hk'), ko = document.querySelector('#hero .hero-ko');
   if (!sp || !hk || !ko) return;
@@ -2881,43 +2881,6 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   place(); addEventListener('resize', place); addEventListener('load', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   setTimeout(place, 1200);
-})();
-</script>
-<script>
-(() => {
-  if (!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const U = 64, root = document.documentElement;
-  const cv = document.createElement('canvas');
-  cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1';
-  document.body.appendChild(cv);
-  const ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let W = 0, H = 0, cols = 0, rows = 0, heat = new Float32Array(0), raf = 0, mx = -999, my = -999;
-  const size = () => { W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); cols = Math.ceil(W / U) + 1; rows = Math.ceil(H / U) + 2; heat = new Float32Array(cols * rows); };
-  size(); addEventListener('resize', size);
-  const acc = () => root.style.getPropertyValue('--acc') || '#2F5BFF';
-  let last = 0;
-  const loop = now => {
-    const off = scrollY % U, vis = Math.max(0, 1 - scrollY / (innerHeight * .8));
-    ctx.clearRect(0, 0, W, H);
-    let any = false;
-    if (vis > .02) {
-      ctx.fillStyle = acc();
-      const gx = Math.floor(mx / U), gy = Math.floor((my + off) / U);
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        const idx = r * cols + c; let h = heat[idx];
-        if (mx > -900) { const d = Math.hypot(c - gx - .0, r - gy - .0); if (d < 2.6) h = Math.max(h, (1 - d / 2.6) * .9); }
-        h *= .93; if (h < .01) h = 0; heat[idx] = h;
-        if (h > 0) { any = true; ctx.globalAlpha = h * .14 * vis; ctx.fillRect(c * U + 1, r * U - off + 1, U - 1, U - 1); }
-      }
-      ctx.globalAlpha = 1;
-    }
-    raf = any || (mx > -900 && now - last < 300) ? requestAnimationFrame(loop) : 0;
-  };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; last = performance.now(); kick(); }, { passive: true });
-  document.addEventListener('pointerleave', () => { mx = my = -999; }, { passive: true });
-  addEventListener('scroll', kick, { passive: true });
 })();
 </script>
 </body>
