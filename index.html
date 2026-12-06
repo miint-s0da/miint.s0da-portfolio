@@ -811,8 +811,8 @@ const H = (x = 0, y = 0) => p(x, y, 0, 0, { o: 0 });
 const pop = { sw: 3, sc: 'ink', sh: 5 };
 
 const CH = [
-  /* 0 INDEX — 선형 도형 제거: 히어로는 격자 그래픽만 사용 */
-  [ p(-28,0,18,18,{rad:50,f:'P0'}), p(0,0,13.4,13.4,{r:45,f:'P2'}), p(28,0,18,18,{rad:22,f:'P3'}), H(), H(), H(), H(), H(), H(), H(), H(), H() ],
+  /* 0 INDEX — 네 프로젝트의 핵심 형태(ABOUT과 동일, 면적을 맞춤) */
+  [ p(-30,0,16,16,{rad:50,f:'P0'}), p(-10.8,0,14.2,14.2,{f:'P1'}), p(9.9,0,13.4,13.4,{r:45,f:'P2'}), p(30.7,0,14.5,14.5,{rad:22,f:'P3'}), H(), H(), H(), H(), H(), H(), H(), H() ],
   /* 1 UNI+ON — 두 원 + 플러스 */
   [ p(-24,0,46,46,{rad:50,f:0,...pop}), p(24,0,46,46,{rad:50,f:1,...pop}), p(0,0,32,10,{rad:14,f:2,sw:3,sc:'ink',sh:4}), p(0,0,10,32,{rad:14,f:2,sw:3,sc:'ink',sh:4}),
     p(-42,-38,10,10,{r:15,f:1,sw:3,sc:'ink',sh:3}), p(42,-38,9,9,{rad:50,f:2,sw:3,sc:'ink',sh:3}), p(-40,38,9,9,{rad:50,f:0,sw:3,sc:'ink',sh:3}), p(42,38,10,10,{r:-12,f:2,sw:3,sc:'ink',sh:3}),
@@ -829,7 +829,7 @@ const CH = [
     p(0,38.1,60,1.8,{rad:50,f:'fg',o:.55}), p(0,43.1,44,1.8,{rad:50,f:'fg',o:.55}), p(0,48.1,28,1.8,{rad:50,f:'fg',o:.55}),
     p(-34,-34,9,9,{rad:50,f:2,sw:1,sc:'line'}), p(34,-34,7,7,{rad:50,f:0,sw:1,sc:'line'}), p(-38,26,6,6,{rad:50,f:1}), p(40,30,8,8,{rad:50,f:0,sw:1,sc:'line'}), H(), H() ],
   /* 5 ABOUT — 네 프로젝트의 핵심 형태 */
-  [ p(-30,0,16,16,{rad:50,f:'P0'}), p(-10,0,14,14,{f:'P1'}), p(10,0,12.4,12.4,{r:45,f:'P2'}), p(30,0,16,16,{rad:22,f:'P3'}), H(), H(), H(), H(), H(), H(), H(), H() ]
+  [ p(-30,0,16,16,{rad:50,f:'P0'}), p(-10.8,0,14.2,14.2,{f:'P1'}), p(9.9,0,13.4,13.4,{r:45,f:'P2'}), p(30.7,0,14.5,14.5,{rad:22,f:'P3'}), H(), H(), H(), H(), H(), H(), H(), H() ]
 ];
 CH.forEach(c => { while (c.length < 12) c.push(H()); });  /* 챕터마다 도형 개수가 달라도 12개로 맞춤 */
 const FRONT = new Set([2, 3, 5, 6, 9]);
@@ -1114,7 +1114,7 @@ function frame(now) {
   /* 레이어 깊이감 (마우스) */
   if (!RM) {
     mx += (tmx - mx) * .06; my += (tmy - my) * .06;
-    const par = (i === 0 ? s : 1) * Math.pow(Math.min(1, S / 560), 2);   /* 도형이 작아진 만큼 시차도 줄여 앞·뒤 조각이 어긋나지 않게 */   /* 히어로에서는 세 도형이 같은 선에 정렬되도록 시차 없음 */
+    const par = (i === 0 ? s : i === N - 2 ? 1 - s : i === N - 1 ? 0 : 1) * Math.pow(Math.min(1, S / 560), 2);   /* 도형이 작아진 만큼 시차도 줄여 앞·뒤 조각이 어긋나지 않게 */   /* 히어로에서는 세 도형이 같은 선에 정렬되도록 시차 없음 */
     LB.style.transform = `translate3d(${(-mx * 10 * par).toFixed(2)}px,${(-my * 8 * par).toFixed(2)}px,0)`;
     LF.style.transform = `translate3d(${(mx * 22 * par).toFixed(2)}px,${(my * 16 * par).toFixed(2)}px,0)`;
     cards.forEach(c => { const d = parseFloat(c.dataset.depth) || .05; c.style.transform = `translate3d(${(mx * d * 260).toFixed(1)}px,${(my * d * 200).toFixed(1)}px,0)`; });
