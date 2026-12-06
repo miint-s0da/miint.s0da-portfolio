@@ -93,9 +93,11 @@ section{position:relative;z-index:1;padding:clamp(56px,8vw,104px) 0 0}
 .blk h3{margin:0;font:700 19px/1.4 var(--body)}
 .blk .hd p{flex-basis:100%;margin:0;color:var(--mut);font-size:14px}
 .steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+.steps.t2{grid-template-columns:1fr auto 1fr;max-width:640px;margin:0 auto}
 .steps .ar{font:700 20px/1 var(--mono);color:var(--cy)}
 @media(max-width:760px){.steps{grid-template-columns:1fr}.steps .ar{transform:rotate(90deg);justify-self:center}
-  .steps.t3{grid-template-columns:repeat(3,1fr);gap:6px}.steps.t3 .ar{display:none}.steps.t3 figcaption{font-size:11.5px;padding:8px}}
+  .steps.t3{grid-template-columns:repeat(3,1fr);gap:6px}.steps.t3 .ar{display:none}.steps.t3 figcaption{font-size:11.5px;padding:8px}
+  .steps.t2{grid-template-columns:repeat(2,1fr);gap:6px}.steps.t2 .ar{display:none}.steps.t2 figcaption{font-size:11.5px;padding:8px}}
 .fr{margin:0;background:#0b0c22;border:1px solid var(--line)}
 .fr img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .fr.tall img{aspect-ratio:4/5;object-position:top}
@@ -198,12 +200,10 @@ section{position:relative;z-index:1;padding:clamp(56px,8vw,104px) 0 0}
 
     <div class="pn blk rv">
       <div class="hd"><span class="tag pk">P2</span><h3>AI 캐릭터를 사이트 위에 올리기</h3><p>AI 영상은 배경까지 함께 생성돼 사이트와 어울리지 않았다. 초록 단색 배경으로 생성하고 브라우저에서 WebGL로 실시간 배경을 제거해 캐릭터만 띄웠다.</p></div>
-      <div class="steps t3">
-        <figure class="fr tall"><img src="vortexfall/pipe_green.webp" alt="초록 배경으로 생성한 KAEL" loading="lazy"><figcaption><b>01 GENERATE</b>초록 배경, 고정 카메라 루프</figcaption></figure>
+      <div class="steps t2">
+        <figure class="fr tall"><img src="vortexfall/pipe_key.webp" alt="배경을 제거한 KAEL" loading="lazy"><figcaption><b>01 KEY</b>초록 배경으로 생성한 영상을 WebGL 크로마키로 실시간 제거</figcaption></figure>
         <span class="ar" aria-hidden="true">→</span>
-        <figure class="fr tall"><img src="vortexfall/pipe_key.webp" alt="배경을 제거한 KAEL" loading="lazy"><figcaption><b>02 KEY</b>WebGL 크로마키로 실시간 제거</figcaption></figure>
-        <span class="ar" aria-hidden="true">→</span>
-        <figure class="fr tall now"><img src="vortexfall/pipe_site.webp" alt="사이트에 적용된 KAEL" loading="lazy"><figcaption><b>03 SITE</b>캐릭터 섹션 배경 위에 합성</figcaption></figure>
+        <figure class="fr tall now"><img src="vortexfall/pipe_site.webp" alt="사이트에 적용된 KAEL" loading="lazy"><figcaption><b>02 SITE</b>캐릭터 섹션 배경 위에 합성</figcaption></figure>
       </div>
     </div>
 
@@ -215,8 +215,7 @@ section{position:relative;z-index:1;padding:clamp(56px,8vw,104px) 0 0}
   <div class="wrap">
     <div class="sh rv"><span class="no">04</span><div class="tt"><small>RESULT</small><h2>완성된 <em>런칭 사이트</em></h2></div></div>
     <div class="gal">
-      <figure class="fr big rv"><img src="vortexfall/scr_world.webp" alt="01 WORLD 두 세계 비교" loading="lazy"><figcaption><b>01 WORLD</b>같은 장소의 두 세계를 드래그로 비교, 스크롤에 따라 하늘이 밝아짐</figcaption></figure>
-      <figure class="fr rv"><img src="vortexfall/scr_energy.webp" alt="02 ENERGY" loading="lazy"><figcaption><b>02 ENERGY</b>상태 전환에 따라 방전·경보·파형이 바뀌는 분석실</figcaption></figure>
+      <figure class="fr big rv"><img src="vortexfall/scr_energy.webp" alt="02 ENERGY" loading="lazy"><figcaption><b>02 ENERGY</b>상태 전환에 따라 방전·경보·파형이 바뀌는 분석실</figcaption></figure>
     </div>
     <div class="pn mob rv">
       <div class="ph"><img src="vortexfall/m_hero.webp" alt="모바일 히어로 화면" loading="lazy"></div>
