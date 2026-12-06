@@ -800,6 +800,7 @@ const tok = (t, c, th) => {
     case 'line': { const f = hex(FG[th]); f[3] = .2; return f; }
     case 'none': return [0, 0, 0, 0];
   }
+  if (t[0] === '#') return hex(t);
   if (t[0] === 'P') return hex(TH[th][(+t[1] + 1) % TH[th].length].acc);
   return [0, 0, 0, 0];
 };
@@ -824,10 +825,10 @@ const CH = [
   /* 3 VORTEXFALL — 결정체 + 궤도 + 균열 */
   [ p(0,0,90,90,{rad:50,sw:1.2,sc:'acc'}), p(0,0,80,32,{rad:50,r:-28,sw:1.2,sc:'acc'}), p(0,0,80,32,{rad:50,r:32,sw:1.2,sc:'line'}), p(0,2,44,44,{r:45,f:1}),
     p(0,2,28,28,{r:45,f:0}), p(0,2,12,12,{r:45,f:3}), p(-32,38,6,11,{r:25,f:2}), p(34,32,5,9,{r:-30,f:1}), p(-8,46,4,7,{r:12,f:0}) ],
-  /* 4 GYEOL — 스와치 카드 + 결(나뭇결) 선 + 컬러 칩 */
-  [ p(-20,4,40,56,{rad:6,r:-12,f:0,sw:1.2,sc:'line'}), p(20,4,40,56,{rad:6,r:12,f:2,sw:1.2,sc:'line'}), p(0,0,40,56,{rad:6,f:1,sw:1.2,sc:'line'}),
-    p(0,38.1,60,1.8,{rad:50,f:'fg',o:.55}), p(0,43.1,44,1.8,{rad:50,f:'fg',o:.55}), p(0,48.1,28,1.8,{rad:50,f:'fg',o:.55}),
-    p(-34,-34,9,9,{rad:50,f:2,sw:1,sc:'line'}), p(34,-34,7,7,{rad:50,f:0,sw:1,sc:'line'}), p(-38,26,6,6,{rad:50,f:1}), p(40,30,8,8,{rad:50,f:0,sw:1,sc:'line'}), H(), H() ],
+  /* 4 GYEOL — 7컬러 부채 + 결(나뭇결) 선 + 컬러 칩 (뒤·앞 레이어 쌓임 순서에 맞춰 인덱스를 섞어 둠) */
+  [ p(-20.7,3.0,18,62,{rad:9,r:-42,f:'#EDE6D6',sw:1.4,sc:'ink'}), p(-14.6,-1.4,18,62,{rad:9,r:-28,f:'#DCE3CA',sw:1.4,sc:'ink'}), p(7.5,-4.1,18,62,{rad:9,r:14,f:'#CBB086',sw:1.4,sc:'ink'}), p(14.6,-1.4,18,62,{rad:9,r:28,f:'#C47D5F',sw:1.4,sc:'ink'}),
+    p(-7.5,-4.1,18,62,{rad:9,r:-14,f:'#BE9DAC',sw:1.4,sc:'ink'}), p(20.7,3.0,18,62,{rad:9,r:42,f:'#3F3B38',sw:1.4,sc:'ink'}), p(-40,-38,8,8,{rad:50,f:'#C47D5F',sw:1.2,sc:'ink'}), p(0.0,-5.0,18,62,{rad:9,r:0,f:'#6C94AC',sw:1.4,sc:'ink'}),
+    p(0,38,60,1.8,{rad:50,f:'fg',o:.55}), p(40,-36,6,6,{rad:50,f:'#6C94AC',sw:1.2,sc:'ink'}), p(0,43,44,1.8,{rad:50,f:'fg',o:.55}), p(0,48,28,1.8,{rad:50,f:'fg',o:.55}) ],
   /* 5 ABOUT — 네 프로젝트의 핵심 형태 */
   [ p(-30,0,16,16,{rad:50,f:'P0'}), p(-10.8,0,14.2,14.2,{f:'P1'}), p(9.9,0,13.4,13.4,{r:45,f:'P2'}), p(30.7,0,14.5,14.5,{rad:22,f:'P3'}), H(), H(), H(), H(), H(), H(), H(), H() ]
 ];
@@ -1114,7 +1115,7 @@ function frame(now) {
   /* 레이어 깊이감 (마우스) */
   if (!RM) {
     mx += (tmx - mx) * .06; my += (tmy - my) * .06;
-    const par = (i === 0 ? s : i === N - 2 ? 1 - s : i === N - 1 ? 0 : 1) * Math.pow(Math.min(1, S / 560), 2);   /* 도형이 작아진 만큼 시차도 줄여 앞·뒤 조각이 어긋나지 않게 */   /* 히어로에서는 세 도형이 같은 선에 정렬되도록 시차 없음 */
+    const par = (i === 0 ? s : i === 3 ? 1 - s : i >= 4 ? 0 : 1) * Math.pow(Math.min(1, S / 560), 2);   /* 도형이 작아진 만큼 시차도 줄여 앞·뒤 조각이 어긋나지 않게 */   /* 히어로에서는 세 도형이 같은 선에 정렬되도록 시차 없음 */
     LB.style.transform = `translate3d(${(-mx * 10 * par).toFixed(2)}px,${(-my * 8 * par).toFixed(2)}px,0)`;
     LF.style.transform = `translate3d(${(mx * 22 * par).toFixed(2)}px,${(my * 16 * par).toFixed(2)}px,0)`;
     cards.forEach(c => { const d = parseFloat(c.dataset.depth) || .05; c.style.transform = `translate3d(${(mx * d * 260).toFixed(1)}px,${(my * d * 200).toFixed(1)}px,0)`; });
