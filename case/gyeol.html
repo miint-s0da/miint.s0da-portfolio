@@ -60,6 +60,9 @@ ul.next li{padding:14px 18px;border:1px solid var(--line);border-radius:8px;back
 ul.next li:before{content:"☐";margin-right:12px;color:var(--blue)}
 .go{display:inline-block;margin:22px 10px 0 0;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:999px;padding:14px 26px;font:600 13px/1 system-ui;letter-spacing:.06em;text-decoration:none;transition:.2s}
 .go:hover{background:var(--ink);border-color:var(--ink)}
+.go.alt{background:#fff;color:var(--ink);margin-left:10px}
+.go.alt:hover{background:var(--ink);color:#fff}
+@media(max-width:480px){.go.alt{margin-left:0}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes chip{from{opacity:0;transform:translateY(10px) scale(.6)}to{opacity:1;transform:none}}
 section:first-of-type h1,section:first-of-type .sub,.cover,.meta{animation:up .8s cubic-bezier(.22,1,.36,1) both}
@@ -145,12 +148,13 @@ section:first-of-type h1,section:first-of-type .sub,.cover,.meta{animation:up .8
 <section>
   <h2><small>05 · 툴</small>사용한 툴</h2>
   <table>
-    <tr><th>기획</th><td>Notion — 브랜드 · 구조 · 정리안</td></tr>
+    <tr><th>기획</th><td>Notion — 브랜드 · 구조 · 정리안 (기획서 정리본 PDF)</td></tr>
     <tr><th>개발</th><td>Claude Code — HTML / CSS / JavaScript 구현 (디자인 디렉션은 직접)</td></tr>
     <tr><th>이미지</th><td>AI 생성 이미지 (워터마크와 화면 UI를 잘라낸 뒤 사용), 질감 사진 10장 — 툴 이름은 (추후)</td></tr>
     <tr><th>배포</th><td>GitHub → Vercel 자동 배포</td></tr>
   </table>
   <a class="go" href="https://gyeol-space.vercel.app" target="_blank" rel="noopener">사이트 보기 ↗</a>
+  <a class="go alt" href="gyeol/planning.pdf" target="_blank" rel="noopener">기획서 PDF ↗</a>
 </section>
 </main>
 </body>
