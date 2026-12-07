@@ -1232,6 +1232,7 @@ requestAnimationFrame(frame);
     try { sessionStorage.setItem('miint-intro', '1'); } catch (e) {}
     const bg = getComputedStyle(intro).backgroundColor;
     heroRipple();
+    setTimeout(() => dispatchEvent(new Event('intro-reveal')), 450);   /* 격자가 흩어지는 중간에 히어로 카피가 올라오기 시작 */
     intro.classList.add('scatter'); ctx.clearRect(0, 0, W, H);
     const cols = Math.ceil(W / U), rows = Math.ceil(H / U), cells = [];
     const maxd = Math.hypot(W / 2, H / 2);
@@ -2771,6 +2772,7 @@ document.querySelectorAll('.strip').forEach(s => s.addEventListener('click', () 
   const wait = () => {
     const intro = document.getElementById('intro');
     if (!intro) { requestAnimationFrame(() => setTimeout(go, 120)); return; }
+    addEventListener('intro-reveal', go, { once: true });
     const mo = new MutationObserver(() => { if (!document.getElementById('intro')) { mo.disconnect(); setTimeout(go, 150); } });
     mo.observe(document.body, { childList: true });
     setTimeout(() => { mo.disconnect(); go(); }, 12000);
