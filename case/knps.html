@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국립공원공단 리뉴얼 — Case Study · miint.s0da</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<style>
+:root{--bg:#F5F7FA;--ink:#1B2430;--mut:#4A596A;--navy:#0C2D48;--blue:#1D6BA8;--mist:#EAF2F8;--line:#C9D6E3;--alert:#C4501F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.75 'Pretendard','Noto Sans KR',system-ui,sans-serif;word-break:keep-all}
+.close{position:fixed;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:6px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 18px/1 system-ui;cursor:pointer}
+.close:hover{background:var(--navy);color:#fff}
+main{max-width:980px;margin:0 auto;padding:76px 24px 96px}
+section{margin:0 0 56px}
+.tagbar{display:inline-block;background:var(--navy);color:#fff;font:700 12px/1 system-ui;letter-spacing:.1em;padding:8px 14px;border-radius:4px}
+h1{font:800 clamp(2rem,6vw,3.2rem)/1.15 system-ui;margin:18px 0 8px;color:var(--navy)}
+.sub{font-weight:600;color:var(--mut);margin:0 0 22px}
+h2{font:800 1.45rem/1.25 system-ui;margin:0 0 14px;color:var(--navy)}
+h2 small{display:block;font:700 11px/1 system-ui;letter-spacing:.14em;color:var(--blue);margin-bottom:8px}
+.panel{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:18px 22px;margin-bottom:16px}
+.panel p{margin:0}
+.panel p+p{margin-top:10px}
+.fig{margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{padding:10px 14px;font:600 13px/1.4 system-ui;color:var(--ink);border-top:1px solid var(--line)}
+.fig figcaption i{font-style:normal;color:var(--mut);font-weight:500;display:block;font-size:12px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2 .fig{margin:0}
+.grid2.res{grid-template-columns:1.6fr 1fr;align-items:start}
+.badge{display:inline-block;font:800 11px/1 system-ui;letter-spacing:.06em;padding:5px 8px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.b-i{background:var(--alert);color:#fff}.b-d{background:var(--blue);color:#fff}
+.ux{display:grid;gap:16px}
+.ux .panel{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--mist);width:22%;color:var(--navy)}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.go{display:inline-block;margin:10px 10px 0 0;background:var(--blue);color:#fff;border-radius:4px;padding:12px 20px;font-weight:700;text-decoration:none}
+.go.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+ul.chk{list-style:none;margin:0;padding:0}ul.chk li{padding:6px 0 6px 26px;position:relative}
+ul.chk li:before{content:"□";position:absolute;left:0;color:var(--blue);font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main section{animation:rise .5s ease both}
+@media(prefers-reduced-motion:reduce){main section{animation:none}}
+@media(max-width:720px){.grid2,.grid2.res{grid-template-columns:1fr}main{padding:70px 16px 72px}}
+</style>
+</head>
+<body>
+<button class="close" type="button" aria-label="닫기" onclick="parent.postMessage({type:'case-close'},'*')">✕</button>
+<main>
+
+<section>
+  <span class="tagbar">CASE STUDY · 비공식 개인 컨셉 작업</span>
+  <h1>국립공원공단 웹사이트 리뉴얼</h1>
+  <p class="sub">통제정보 확인 · 대피소/야영장 예약 · 공원 찾기가 메인에서 바로 보이도록 다시 설계한 컨셉</p>
+  <figure class="fig"><img src="knps/cover.webp" alt="리뉴얼 메인 첫 화면" loading="lazy"><figcaption>커버 · 리뉴얼 메인 첫 화면<i>실제 기관과 관계없는 포트폴리오용 비공식 작업입니다. 통제·예약 수치는 (예시)입니다.</i></figcaption></figure>
+  <table>
+    <tr><th>유형</th><td>공공기관 웹사이트 리뉴얼 (메인 + 서브페이지 + 미니 디자인 시스템)</td></tr>
+    <tr><th>역할</th><td>정보 구조·UX·UI 디자인: miint.s0da · 개발: Claude Code</td></tr>
+    <tr><th>기술</th><td>HTML / CSS / JavaScript 정적 사이트, Leaflet, Vercel</td></tr>
+    <tr><th>상태</th><td>시안 완성 (핵심 장면만 제작, 나머지는 같은 틀로 확장 가능)</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><small>01 · CHALLENGE</small>왜 만들었나</h2>
+  <div class="panel"><p><b>과제</b> — 메인 링크 357개, 헤더 메뉴 링크 181개, 사이트맵 380개. 자주 쓰는 일이 서로 다른 시스템과 주소에 흩어져 있어, 사용자가 무엇부터 눌러야 할지 찾기 어렵다.</p>
+  <p><b>목표</b> — 자주 쓰는 과제 세 가지(탐방로 통제정보 확인 · 대피소/야영장 예약 · 공원 찾기)가 메인에서 바로 보이게 정보 구조를 다시 짠다.</p></div>
+  <div class="grid2">
+    <figure class="fig"><img src="knps/before_main.webp" alt="기존 사이트 메인" loading="lazy"><figcaption>BEFORE · 기존 메인<i>출처: 국립공원공단 누리집 캡처, 2026-11-30 (비평·비교용)</i></figcaption></figure>
+    <figure class="fig"><img src="knps/after_main_top.webp" alt="리뉴얼 메인" loading="lazy"><figcaption>AFTER · 리뉴얼 메인<i>상단 긴급 통제 띠, 검색, 퀵메뉴(나침반)</i></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2><small>02 · UX RATIONALE</small>사용자 흐름과 근거</h2>
+  <div class="panel"><p><b>흐름</b> — 메인 → ① 통제정보 확인 → ② 대피소·야영장 예약 → ③ 공원 찾기. 세 과제가 번호 패널 하나씩으로 한 화면 흐름 안에 들어온다.</p></div>
+  <figure class="fig"><img src="knps/after_panels.webp" alt="번호 패널 세 개" loading="lazy"><figcaption>번호 패널 ①②③ — 통제 현황 · 예약 달력 · 공원 지도<i>통제·예약 수치는 (예시)</i></figcaption></figure>
+  <div class="ux">
+    <div class="panel"><div class="grid2">
+      <figure class="fig"><img src="knps/before_control.webp" alt="기존 통제정보" loading="lazy"><figcaption>BEFORE · 통제정보<i>출처: 국립공원공단 누리집 캡처, 2026-11-30</i></figcaption></figure>
+      <figure class="fig"><img src="knps/after_control.webp" alt="리뉴얼 통제정보" loading="lazy"><figcaption>AFTER · 통제정보</figcaption></figure></div>
+      <p style="margin-top:12px"><span class="badge b-i">ISSUE</span>현재 경로는 3~4단계이고, 표의 기준시간이 공원마다 제각각이며 일부는 오래됐다(예: 태안해안 2025-08-07). 메인에도 통제 버튼 20여 개가 따로 있다.</p>
+      <p><span class="badge b-d">DESIGN</span>지도와 현황 숫자(전면·부분·정상)를 먼저 보여주고, 공원별 상세는 표로 이어지게 했다. 주황은 긴급 통제 내용에만 쓴다.</p></div>
+    <div class="panel"><div class="grid2">
+      <figure class="fig"><img src="knps/before_reserve.webp" alt="기존 예약 안내" loading="lazy"><figcaption>BEFORE · 시설탐방예약<i>출처: 국립공원공단 누리집 캡처, 2026-11-30</i></figcaption></figure>
+      <figure class="fig"><img src="knps/after_reserve.webp" alt="리뉴얼 예약" loading="lazy"><figcaption>AFTER · 대피소·야영장 예약</figcaption></figure></div>
+      <p style="margin-top:12px"><span class="badge b-i">ISSUE</span>소개 페이지에서 서비스를 고른 뒤 "예약시스템 바로가기"로 별도 시스템에 이동하는 4단계 이상 경로다.</p>
+      <p><span class="badge b-d">DESIGN</span>날짜 → 구분(대피소/야영장) → 공원 순서로 한 화면에서 고르고, 실제 예약은 기존 예약시스템으로 넘긴다. 지난 날짜는 회색으로 막는다.</p></div>
+    <div class="panel"><p><span class="badge b-i">ISSUE</span>메인에 긴급 공지 팝업이 본문 위에 뜨고, 우측 하단 AI 챗봇 말풍선이 통제정보 표와 예약 버튼 옆을 가린다.</p>
+      <p><span class="badge b-d">DESIGN</span>긴급 통제는 상단 띠로 한 줄, 공지 팝업은 하나만 두고 하루 동안 닫기를 제공한다. 챗봇은 두지 않았다.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><small>03 · PROCESS &amp; DECISION</small>바뀐 과정과 선택</h2>
+  <div class="grid2">
+    <figure class="fig"><img src="knps/before_tiles.webp" alt="기존 색 타일" loading="lazy"><figcaption>전 — 빨강·자홍·주황·노랑·초록·파랑이 섞인 메뉴 타일<i>메인 요소 색상 31개(근사치) · 출처: 국립공원공단 누리집 캡처, 2026-11-30</i></figcaption></figure>
+    <figure class="fig"><img src="knps/after_tiles.webp" alt="리뉴얼 안내 카드" loading="lazy"><figcaption>후 — 블루 계열 하나 + 사진·픽토그램<i>탐방 전 알아두세요 카드. 사진 출처 표기 규칙은 사이트에 따름</i></figcaption></figure>
+  </div>
+  <div class="ux" style="margin-top:16px">
+    <div class="panel"><p><b>블루 vs 그린</b> — 공공기관 시안을 그린과 블루 두 방향으로 뽑아 비교했다. 컬러만 두면 차이를 알기 어려워 사진을 넣어 비교했고, 결국 "블루냐 그린이냐"의 문제였다. 블루로 정하고, 초록은 "정상" 상태색으로만, 주황은 긴급 통제에만 쓴다.</p></div>
+    <div class="panel"><p><b>지도를 어디까지 보여줄까</b> — 처음엔 상세한 지도를 그대로 가져왔더니 정보가 너무 많았다. 행정구역 윤곽만 남기고 공원 핀 위치만 얹었고, 핀은 평소엔 작게, 선택했을 때만 커지고 색이 바뀐다.</p></div>
+    <div class="panel"><p><b>퀵메뉴 모양</b> — 가로 버튼 줄 대신 나침반 휠(8칸)을 히어로 오른쪽에 두었다. 자주 찾는 서비스를 한 번에 보여주되, 통제정보와 겹치는 항목은 뺐다.</p></div>
+    <div class="panel"><p><b>통제정보 중복 정리</b> — 메인에 통제정보가 여러 곳(업무 목록·지도·텍스트·알림)에 반복돼, 메인에는 요약과 지도, 상세는 통제정보 페이지 한 곳으로 모았다.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><small>04 · RESULT</small>핵심 화면</h2>
+  <div class="grid2 res">
+    <figure class="fig"><img src="knps/ds.webp" alt="미니 디자인 시스템" loading="lazy"><figcaption>미니 디자인 시스템<i>색·대비표·서체·버튼·탭·상태 칩. 텍스트 대비 8쌍 모두 4.5:1 이상</i></figcaption></figure>
+    <figure class="fig"><img src="knps/mobile.webp" alt="모바일 메인" loading="lazy"><figcaption>모바일 메인<i>기존 사이트는 모바일 대응이 없어 별도 주소를 운영</i></figcaption></figure>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <p><b>만든 범위</b> — 메인, 통제정보, 예약, 공원 찾기, 공지 목록·상세, 탐방문화(에티켓), 생태계 복원, 공단 소개, 디자인 시스템. 나머지 서브페이지는 같은 틀로 확장된다고 설명하고 만들지 않았다.</p>
+    <p><b>툴</b> 개발: Claude Code · 시안 비교: ChatGPT, Gemini · 현황 측정·캡처: Playwright(Chromium) · 지도: Leaflet · 서체: Pretendard · 배포: Vercel</p>
+    <p class="note">사진은 공공누리 제1유형 표시가 확인된 것만 쓰고 출처를 표기했습니다. 기존 사이트 캡처는 비평·비교용입니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2><small>05 · NEXT</small>다음 계획</h2>
+  <div class="panel"><ul class="chk">
+    <li>같은 틀로 나머지 서브페이지 확장</li>
+    <li>접근성 도구(Lighthouse 등) 점수 측정 — 아직 측정하지 못함</li>
+    <li>공지 상세 → 목록 이동, 실제 클릭 수 측정 — 아직 못 함</li>
+  </ul></div>
+  <a class="go" href="https://knps-renewal.vercel.app" target="_blank" rel="noopener">사이트 보기 ↗</a>
+</section>
+
+</main>
+</body>
+</html>
