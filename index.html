@@ -613,7 +613,7 @@ html.live-shapes .emblem{visibility:hidden}
 <section class="track" id="p1" data-ch="1">
   <div class="stage">
     <div class="copy">
-      <svg class="emblem" viewBox="-50 -50 100 100" aria-hidden="true"><g class="pc" style="--i:0;--dx:-30;--dy:-30;--dr:-60"><circle cx="0" cy="0" r="46" fill="none" class="o"/></g><g class="pc" style="--i:1;--dx:7;--dy:23;--dr:-31"><circle cx="0" cy="0" r="13" fill="#144066" class="o"/></g><g class="pc" style="--i:2;--dx:-17;--dy:15;--dr:-2"><rect x="-4" y="-25" width="8" height="26" rx="4" fill="#C4501F" class="o"/></g><g class="pc" style="--i:3;--dx:20;--dy:7;--dr:27"><rect x="-4" y="-1" width="8" height="26" rx="4" fill="#EAF2F8" class="o"/></g><g class="pc" style="--i:4;--dx:-4;--dy:-1;--dr:56"><rect x="-3" y="-52" width="6" height="12" rx="0" fill="#1D6BA8" class="o"/></g><g class="pc" style="--i:5;--dx:-28;--dy:-9;--dr:-36"><rect x="-3" y="40" width="6" height="12" rx="0" fill="#1D6BA8" class="o"/></g><g class="pc" style="--i:6;--dx:9;--dy:-17;--dr:-7"><rect x="40" y="-3" width="12" height="6" rx="0" fill="#1D6BA8" class="o"/></g><g class="pc" style="--i:7;--dx:-15;--dy:-25;--dr:22"><rect x="-52" y="-3" width="12" height="6" rx="0" fill="#1D6BA8" class="o"/></g><g class="pc" style="--i:8;--dx:22;--dy:28;--dr:51"><circle cx="32.5" cy="-32.5" r="3.5" fill="#EAF2F8" class="o"/></g><g class="pc" style="--i:9;--dx:-2;--dy:20;--dr:-41"><circle cx="-32.5" cy="-32.5" r="3.5" fill="#EAF2F8" class="o"/></g><g class="pc" style="--i:10;--dx:16;--dy:-12;--dr:33"><circle cx="32.5" cy="32.5" r="3.5" fill="#EAF2F8" class="o"/></g><g class="pc" style="--i:11;--dx:-24;--dy:18;--dr:-19"><circle cx="-32.5" cy="32.5" r="3.5" fill="#EAF2F8" class="o"/></g></svg>
+      <svg class="emblem" viewBox="-50 -50 100 100" aria-hidden="true"><g class="pc" style="--i:0;--dx:-30;--dy:-30;--dr:-60"><circle cx="0" cy="0" r="46" fill="none" class="o"/></g><g class="pc" style="--i:1;--dx:7;--dy:23;--dr:-31"><rect x="-2" y="-43.5" width="4" height="9" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:2;--dx:-17;--dy:15;--dr:-2"><polygon points="0,-32 9.5,0 -9.5,0" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:3;--dx:20;--dy:7;--dr:27"><polygon points="0,-28 7,0 -7,0" fill="#C4501F" class="o"/></g><g class="pc" style="--i:4;--dx:-4;--dy:-1;--dr:56"><rect x="34.5" y="-2" width="9" height="4" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:5;--dx:-28;--dy:-9;--dr:-36"><polygon points="-9.5,0 9.5,0 0,32" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:6;--dx:9;--dy:-17;--dr:-7"><polygon points="-7,0 7,0 0,28" fill="#EAF2F8" class="o"/></g><g class="pc" style="--i:7;--dx:-15;--dy:-25;--dr:22"><rect x="-2" y="34.5" width="4" height="9" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:8;--dx:22;--dy:28;--dr:51"><rect x="-43.5" y="-2" width="9" height="4" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:9;--dx:-2;--dy:20;--dr:-41"><circle cx="0" cy="0" r="4.5" fill="#144066" class="o"/></g></svg>
       <div class="row"><span class="chip">PROJECT 01</span><span class="cat">공공기관 · 웹 리뉴얼</span></div>
       <h3 class="ttl">KNPS</h3>
       <span class="ttl-ko">(국립공원공단 리뉴얼)</span>
@@ -847,13 +847,21 @@ const tok = (t, c, th) => {
 
 /* ---------- 도형 12개의 챕터별 형태 (box 좌표계: -50 ~ 50) ----------
    p(x, y, w, h, {r 회전, rad 둥글기%, f 채움, sw 선 두께px, sc 선 색, sh 그림자px, o 투명도}) */
-const p = (x, y, w, h, o = {}) => ({ x, y, w, h, r: o.r || 0, rad: o.rad || 0, pill: o.pill ? 1 : 0, f: o.f === undefined ? 'none' : o.f, sw: o.sw || 0, sc: o.sc || 'ink', sh: o.sh || 0, o: o.o === undefined ? 1 : o.o });
+const p = (x, y, w, h, o = {}) => ({ x, y, w, h, r: o.r || 0, rad: o.rad || 0, pill: o.pill ? 1 : 0, f: o.f === undefined ? 'none' : o.f, sw: o.sw || 0, sc: o.sc || 'ink', sh: o.sh || 0, o: o.o === undefined ? 1 : o.o, poly: o.poly || null });
 const H = (x = 0, y = 0) => p(x, y, 0, 0, { o: 0 });
 const pop = { sw: 3, sc: 'ink', sh: 5 };
 
+const COMMON = () => [   /* INDEX·ABOUT 공통 도형: 프로젝트 순서대로 도형 하나씩(단색 면) — 스크롤하면 각 도형이 그 프로젝트의 그래픽으로 바뀐다 */
+  p(-42,0,11.5,16,{f:'#3B8FD0',poly:[[50,0],[100,100],[0,100],[0,100]]}),   /* KNPS 이등변 삼각형 → 나침반 바늘 */
+  p(-29,0,6.5,16,{f:'#8FC3E6'}),                                           /* GYEOL 얇은 직사각형 → 조각이 합쳐져 롤러 */
+  p(-14.5,0,14.5,14.5,{rad:50,f:'#F2C94C'}),                                  /* UNI+ON 원 */
+  p(3.75,0,14,14,{rad:30,f:'#F3C585'}),                                       /* MO:A 둥근 사각 */
+  p(23.25,0,17,10,{f:'#FF72C6'}),                                             /* PIXELINK 가로 직사각형 → 픽셀 하트 */
+  p(41,0,11,11,{r:45,f:'#8A5FC0'}),                                          /* VORTEXFALL 마름모 → 결정 */
+  H(), H(), H(), H(), H(), H() ];
 const CH = [
   /* 0 INDEX — 네 프로젝트의 핵심 형태(ABOUT과 동일, 면적을 맞춤) */
-  [ p(-30,0,16,16,{rad:50,f:'P0'}), p(-10.7,0,14.5,14.5,{rad:22,f:'P1'}), p(10.2,0,13.4,13.4,{r:45,f:'P2'}), p(30.9,0,14.2,14.2,{f:'P3'}), H(), H(), H(), H(), H(), H(), H(), H() ],
+  COMMON(),
   /* 1 UNI+ON — 두 원 + 플러스 */
   [ p(-24,0,46,46,{rad:50,f:0,...pop}), p(24,0,46,46,{rad:50,f:1,...pop}), p(0,0,32,10,{rad:14,f:2,sw:3,sc:'ink',sh:4}), p(0,0,10,32,{rad:14,f:2,sw:3,sc:'ink',sh:4}),
     p(-42,-38,10,10,{r:15,f:1,sw:3,sc:'ink',sh:3}), p(42,-38,9,9,{rad:50,f:2,sw:3,sc:'ink',sh:3}), p(-40,38,9,9,{rad:50,f:0,sw:3,sc:'ink',sh:3}), p(42,38,10,10,{r:-12,f:2,sw:3,sc:'ink',sh:3}),
@@ -871,15 +879,16 @@ const CH = [
     p(-16,-28,10.6,28,{f:'#BE9DAC',sw:3,sc:'ink',sh:4}), p(17.5,0,43,5,{f:'#3F3B38',sw:3,sc:'ink',sh:3}), p(-3,22,12,40,{rad:30,f:'#CBB086',sw:3,sc:'ink',sh:4}), p(-6,-28,10.6,28,{f:'#6C94AC',sw:3,sc:'ink',sh:4}),
     p(4,-28,10.6,28,{f:'#CBB086',sw:3,sc:'ink',sh:4}), p(-16,-6,7,7,{rad:50,f:'#BE9DAC',sw:3,sc:'ink',sh:3}), p(14,-28,10.6,28,{f:'#C47D5F',sw:3,sc:'ink',sh:4}), p(24,-28,10.6,28,{f:'#3F3B38',sw:3,sc:'ink',sh:4}) ],
   /* 5 ABOUT — 네 프로젝트의 핵심 형태 */
-  [ p(-30,0,16,16,{rad:50,f:'P0'}), p(-10.7,0,14.5,14.5,{rad:22,f:'P1'}), p(10.2,0,13.4,13.4,{r:45,f:'P2'}), p(30.9,0,14.2,14.2,{f:'P3'}), H(), H(), H(), H(), H(), H(), H(), H() ]
+  COMMON()
 ];
 CH.forEach(c => { while (c.length < 12) c.push(H()); });  /* 챕터마다 도형 개수가 달라도 12개로 맞춤 */
 [CH[2], CH[4]] = [CH[4], CH[2]];   /* 지금 순서: UNI+ON · GYEOL · VORTEXFALL · PIXELINK */
 const kp = { sw: 3, sc: 'ink' };
-const CH_KNPS = [ /* KNPS — 나침반: 링 + 중심 + 바늘 2 + 4방위 눈금 + 대각 점 */
-  p(0,0,92,92,{rad:50,...kp}), p(0,0,26,26,{rad:50,f:3,...kp,sh:3}), p(0,-12,8,26,{rad:50,f:2,...kp,sh:3}), p(0,12,8,26,{rad:50,f:1,...kp,sh:3}),
-  p(0,-46,6,12,{f:0,...kp,sh:3}), p(0,46,6,12,{f:0,...kp,sh:3}), p(46,0,12,6,{f:0,...kp,sh:3}), p(-46,0,12,6,{f:0,...kp,sh:3}),
-  p(32.5,-32.5,7,7,{rad:50,f:1,...kp,sh:3}), p(-32.5,-32.5,7,7,{rad:50,f:1,...kp,sh:3}), p(32.5,32.5,7,7,{rad:50,f:1,...kp,sh:3}), p(-32.5,32.5,7,7,{rad:50,f:1,...kp,sh:3}) ];
+const tri = [[50, 0], [100, 100], [0, 100], [0, 100]], triD = [[0, 0], [100, 0], [50, 100], [50, 100]];   /* 위·아래를 향한 삼각형 */
+const CH_KNPS = [ /* KNPS — 나침반: 링 + 4방위 눈금 + 뾰족한 바늘(북 주황·남 흰색, 윤곽 포함) + 중심 */
+  p(0,0,92,92,{rad:50,...kp}), p(0,-39,4,9,{f:'ink'}), p(0,-16,19,32,{f:'ink',poly:tri}), p(0,-14,14,28,{f:2,poly:tri}),
+  p(39,0,9,4,{f:'ink'}), p(0,16,19,32,{f:'ink',poly:triD}), p(0,14,14,28,{f:1,poly:triD}), p(0,39,4,9,{f:'ink'}),
+  p(-39,0,9,4,{f:'ink'}), p(0,0,9,9,{rad:50,f:3,sw:2.5,sc:'ink'}), H(), H() ];
 const CH_MOA = [ /* MO:A — 입자(모래·물·빛)가 모여 병이 되는 도형: 몸통 + 칼라 + 돌멩이 캡 + 점 2개 + 라벨 */
   p(0,14,54,58,{rad:30,f:0,...kp,sh:4}), p(0,-17,24,7,{rad:20,f:3,...kp,sh:3}), p(0,-28,30,30,{rad:50,f:'#F2ECDD',...kp,sh:4}), p(0,-32,5,5,{rad:50,f:'#111111'}),
   p(0,18,26,22,{rad:6,f:'#F2ECDD',sw:2,sc:'ink'}), p(0,-23,5,5,{rad:50,f:'#111111'}),
@@ -887,6 +896,7 @@ const CH_MOA = [ /* MO:A — 입자(모래·물·빛)가 모여 병이 되는 �
 [CH_KNPS, CH_MOA].forEach(c => { while (c.length < 12) c.push(H()); });
 CH.splice(0, CH.length, CH[0], CH_KNPS, CH[2], CH[1], CH_MOA, CH[4], CH[3], CH[5]);   /* 순서: INDEX · KNPS · GYEOL · UNI+ON · MO:A · PIXELINK · VORTEXFALL · ABOUT */
 const FRONT = new Set([2, 3, 5, 6, 9]);
+const PAR = [0, 0, 0, 1, 0, 1, 0, 0];   /* 마우스 시차: INDEX·KNPS·GYEOL·UNI+ON·MO:A·PIXELINK·VORTEXFALL·ABOUT → UNI+ON·PIXELINK만 */
 
 /* ---------- box (도형이 놓이는 정사각 영역) ---------- */
 const sym6 = $('#sym6');
@@ -1165,6 +1175,10 @@ function frame(now) {
     st.boxShadow = sh > .05 ? `${sh.toFixed(1)}px ${sh.toFixed(1)}px 0 ${rgba(sc)}` : 'none';
     st.opacity = o.toFixed(3);
     st.boxSizing = 'border-box';
+    if (a.poly || b.poly) {   /* 꼭짓점 4개를 섞어 주면 삼각형·마름모 같은 뾰족한 도형도 챕터 사이에서 부드럽게 바뀜 */
+      const FP = [[0, 0], [100, 0], [100, 100], [0, 100]], pa = a.poly || FP, pb = b.poly || FP;
+      st.clipPath = 'polygon(' + pa.map((q, n) => mix(q[0], pb[n][0], s).toFixed(1) + '% ' + mix(q[1], pb[n][1], s).toFixed(1) + '%').join(',') + ')';
+    } else st.clipPath = '';
   });
 
   drawLineArt(now, (i === 0 && !RM) || (i === 0 && RM && s < .5) ? 1 - s : 0);
@@ -1172,7 +1186,7 @@ function frame(now) {
   /* 레이어 깊이감 (마우스) */
   if (!RM) {
     mx += (tmx - mx) * .06; my += (tmy - my) * .06;
-    const par = [s, 1 - s, 0, s, 1 - s, 0][i] * Math.pow(Math.min(1, S / 560), 2);   /* 도형이 작아진 만큼 시차도 줄여 앞·뒤 조각이 어긋나지 않게 */   /* 히어로에서는 세 도형이 같은 선에 정렬되도록 시차 없음 */
+    const par = (PAR[i] * (1 - s) + PAR[j] * s) * Math.pow(Math.min(1, S / 560), 2);   /* 도형이 작아진 만큼 시차도 줄여 앞·뒤 조각이 어긋나지 않게 */   /* 히어로에서는 세 도형이 같은 선에 정렬되도록 시차 없음 */
     LB.style.transform = `translate3d(${(-mx * 10 * par).toFixed(2)}px,${(-my * 8 * par).toFixed(2)}px,0)`;
     LF.style.transform = `translate3d(${(mx * 22 * par).toFixed(2)}px,${(my * 16 * par).toFixed(2)}px,0)`;
     cards.forEach(c => { const d = parseFloat(c.dataset.depth) || .05; c.style.transform = `translate3d(${(mx * d * 260).toFixed(1)}px,${(my * d * 200).toFixed(1)}px,0)`; });
