@@ -38,8 +38,6 @@ th{background:var(--mist);width:22%;color:var(--navy)}
 .note{font-size:13px;color:var(--mut);margin-top:12px}
 .go{display:inline-block;margin:10px 10px 0 0;background:var(--blue);color:#fff;border-radius:4px;padding:12px 20px;font-weight:700;text-decoration:none}
 .go.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-ul.chk{list-style:none;margin:0;padding:0}ul.chk li{padding:6px 0 6px 26px;position:relative}
-ul.chk li:before{content:"□";position:absolute;left:0;color:var(--blue);font-weight:700}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 main section{animation:rise .5s ease both}
 @media(prefers-reduced-motion:reduce){main section{animation:none}}
@@ -51,7 +49,7 @@ main section{animation:rise .5s ease both}
 <main>
 
 <section>
-  <span class="tagbar">CASE STUDY · 비공식 개인 컨셉 작업</span>
+  <span class="tagbar">CASE STUDY</span>
   <h1>국립공원공단 웹사이트 리뉴얼</h1>
   <p class="sub">통제정보 확인 · 대피소/야영장 예약 · 공원 찾기가 메인에서 바로 보이도록 다시 설계한 컨셉</p>
   <figure class="fig"><img src="knps/cover.webp" alt="리뉴얼 메인 첫 화면" loading="lazy"><figcaption>커버 · 리뉴얼 메인 첫 화면<i>실제 기관과 관계없는 포트폴리오용 비공식 작업입니다. 통제·예약 수치는 (예시)입니다.</i></figcaption></figure>
@@ -59,7 +57,7 @@ main section{animation:rise .5s ease both}
     <tr><th>유형</th><td>공공기관 웹사이트 리뉴얼 (메인 + 서브페이지 + 미니 디자인 시스템)</td></tr>
     <tr><th>역할</th><td>정보 구조·UX·UI 디자인: miint.s0da · 개발: Claude Code</td></tr>
     <tr><th>기술</th><td>HTML / CSS / JavaScript 정적 사이트, Leaflet, Vercel</td></tr>
-    <tr><th>상태</th><td>시안 완성 (핵심 장면만 제작, 나머지는 같은 틀로 확장 가능)</td></tr>
+    <tr><th>상태</th><td>시안 완성 (핵심 장면만 제작, 나머지는 기존 사이트로 연결)</td></tr>
   </table>
 </section>
 
@@ -114,19 +112,10 @@ main section{animation:rise .5s ease both}
     <figure class="fig"><img src="knps/mobile.webp" alt="모바일 메인" loading="lazy"><figcaption>모바일 메인<i>기존 사이트는 모바일 대응이 없어 별도 주소를 운영</i></figcaption></figure>
   </div>
   <div class="panel" style="margin-top:16px">
-    <p><b>만든 범위</b> — 메인, 통제정보, 예약, 공원 찾기, 공지 목록·상세, 탐방문화(에티켓), 생태계 복원, 공단 소개, 디자인 시스템. 나머지 서브페이지는 같은 틀로 확장된다고 설명하고 만들지 않았다.</p>
+    <p><b>만든 범위</b> — 메인, 통제정보, 예약, 공원 찾기, 공지 목록·상세, 탐방문화(에티켓), 생태계 복원, 공단 소개, 디자인 시스템. 그 밖의 메뉴는 새로 만들지 않고 기존 국립공원공단 사이트 페이지로 연결했다.</p>
     <p><b>툴</b> 개발: Claude Code · 시안 비교: ChatGPT, Gemini · 현황 측정·캡처: Playwright(Chromium) · 지도: Leaflet · 서체: Pretendard · 배포: Vercel</p>
     <p class="note">사진은 공공누리 제1유형 표시가 확인된 것만 쓰고 출처를 표기했습니다. 기존 사이트 캡처는 비평·비교용입니다.</p>
   </div>
-</section>
-
-<section>
-  <h2><small>05 · NEXT</small>다음 계획</h2>
-  <div class="panel"><ul class="chk">
-    <li>같은 틀로 나머지 서브페이지 확장</li>
-    <li>접근성 도구(Lighthouse 등) 점수 측정 — 아직 측정하지 못함</li>
-    <li>공지 상세 → 목록 이동, 실제 클릭 수 측정 — 아직 못 함</li>
-  </ul></div>
   <a class="go" href="https://knps-renewal.vercel.app" target="_blank" rel="noopener">사이트 보기 ↗</a>
 </section>
 
