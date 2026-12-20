@@ -613,7 +613,7 @@ html.live-shapes .emblem{visibility:hidden}
 <section class="track" id="p1" data-ch="1">
   <div class="stage">
     <div class="copy">
-      <svg class="emblem" viewBox="-50 -50 100 100" aria-hidden="true"><g class="pc" style="--i:0;--dx:-30;--dy:-30;--dr:-60"><circle cx="0" cy="0" r="46" fill="none" class="o"/></g><g class="pc" style="--i:1;--dx:7;--dy:23;--dr:-31"><rect x="-2" y="-43.5" width="4" height="9" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:2;--dx:-17;--dy:15;--dr:-2"><polygon points="0,-32 9.5,0 -9.5,0" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:3;--dx:20;--dy:7;--dr:27"><polygon points="0,-28 7,0 -7,0" fill="#C4501F" class="o"/></g><g class="pc" style="--i:4;--dx:-4;--dy:-1;--dr:56"><rect x="34.5" y="-2" width="9" height="4" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:5;--dx:-28;--dy:-9;--dr:-36"><polygon points="-9.5,0 9.5,0 0,32" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:6;--dx:9;--dy:-17;--dr:-7"><polygon points="-7,0 7,0 0,28" fill="#EAF2F8" class="o"/></g><g class="pc" style="--i:7;--dx:-15;--dy:-25;--dr:22"><rect x="-2" y="34.5" width="4" height="9" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:8;--dx:22;--dy:28;--dr:51"><rect x="-43.5" y="-2" width="9" height="4" style="fill:var(--fg)" class="o"/></g><g class="pc" style="--i:9;--dx:-2;--dy:20;--dr:-41"><circle cx="0" cy="0" r="4.5" fill="#144066" class="o"/></g></svg>
+      <svg class="emblem" viewBox="-50 -50 100 100" aria-hidden="true"><g class="pc" style="--i:0;--dx:-30;--dy:-30;--dr:-60"><circle cx="0" cy="0" r="46" style="fill:var(--fg);stroke:none;opacity:.12"/></g><g class="pc" style="--i:1;--dx:7;--dy:23;--dr:-31"><circle cx="0" cy="0" r="46" fill="none" class="o" style="opacity:.55"/></g><g class="pc" style="--i:2;--dx:-17;--dy:15;--dr:-2"><circle cx="0" cy="0" r="14" fill="#FFFFFF" class="o"/></g><g class="pc" style="--i:3;--dx:20;--dy:7;--dr:27"><polygon points="0,-11 4.5,0 -4.5,0" fill="#C4501F" style="stroke:none"/></g><g class="pc" style="--i:4;--dx:-4;--dy:-1;--dr:56"><rect x="-46" y="-.45" width="92" height="0.9" transform="rotate(0)" style="fill:var(--fg);stroke:none;opacity:.35"/></g><g class="pc" style="--i:5;--dx:-28;--dy:-9;--dr:-36"><polygon points="-4.5,0 4.5,0 0,11" fill="#144066" style="stroke:none"/></g><g class="pc" style="--i:7;--dx:-15;--dy:-25;--dr:22"><rect x="-46" y="-.45" width="92" height="0.9" transform="rotate(45)" style="fill:var(--fg);stroke:none;opacity:.35"/></g><g class="pc" style="--i:8;--dx:22;--dy:28;--dr:51"><rect x="-46" y="-.45" width="92" height="0.9" transform="rotate(90)" style="fill:var(--fg);stroke:none;opacity:.35"/></g><g class="pc" style="--i:10;--dx:-2;--dy:20;--dr:-41"><rect x="-46" y="-.45" width="92" height="0.9" transform="rotate(135)" style="fill:var(--fg);stroke:none;opacity:.35"/></g></svg>
       <div class="row"><span class="chip">PROJECT 01</span><span class="cat">공공기관 · 웹 리뉴얼</span></div>
       <h3 class="ttl">KNPS</h3>
       <span class="ttl-ko">(국립공원공단 리뉴얼)</span>
@@ -885,10 +885,10 @@ CH.forEach(c => { while (c.length < 12) c.push(H()); });  /* 챕터마다 도형
 [CH[2], CH[4]] = [CH[4], CH[2]];   /* 지금 순서: UNI+ON · GYEOL · VORTEXFALL · PIXELINK */
 const kp = { sw: 3, sc: 'ink' };
 const tri = [[50, 0], [100, 100], [0, 100], [0, 100]], triD = [[0, 0], [100, 0], [50, 100], [50, 100]];   /* 위·아래를 향한 삼각형 */
-const CH_KNPS = [ /* KNPS — 나침반: 링 + 4방위 눈금 + 뾰족한 바늘(북 주황·남 흰색, 윤곽 포함) + 중심 */
-  p(0,0,92,92,{rad:50,...kp}), p(0,-39,4,9,{f:'ink'}), p(0,-16,19,32,{f:'ink',poly:tri}), p(0,-14,14,28,{f:2,poly:tri}),
-  p(39,0,9,4,{f:'ink'}), p(0,16,19,32,{f:'ink',poly:triD}), p(0,14,14,28,{f:1,poly:triD}), p(0,39,4,9,{f:'ink'}),
-  p(-39,0,9,4,{f:'ink'}), p(0,0,9,9,{rad:50,f:3,sw:2.5,sc:'ink'}), H(), H() ];
+const CH_KNPS = [ /* KNPS — 공단 누리집 퀵메뉴 다이얼: 투명한 원판 + 8등분 선 + 중앙 나침반(북 주황·남 진한 색) */
+  p(0,0,92,92,{rad:50,f:'ink',o:.12}), p(0,0,92,92,{rad:50,f:'none',sw:2.5,sc:'ink',o:.55}), p(0,0,28,28,{rad:50,f:'#FFFFFF',sw:2.5,sc:'ink'}), p(0,-5.5,9,11,{f:2,poly:tri}),
+  p(0,0,92,.9,{f:'ink',o:.35}), p(0,5.5,9,11,{f:'#144066',poly:triD}), H(), p(0,0,92,.9,{r:45,f:'ink',o:.35}),
+  p(0,0,92,.9,{r:90,f:'ink',o:.35}), H(), p(0,0,92,.9,{r:135,f:'ink',o:.35}), H() ];
 const CH_MOA = [ /* MO:A — 입자(모래·물·빛)가 모여 병이 되는 도형: 몸통 + 칼라 + 돌멩이 캡 + 점 2개 + 라벨 */
   p(0,14,54,58,{rad:30,f:0,...kp,sh:4}), p(0,-17,24,7,{rad:20,f:3,...kp,sh:3}), p(0,-28,30,30,{rad:50,f:'#F2ECDD',...kp,sh:4}), p(0,-32,5,5,{rad:50,f:'#111111'}),
   p(0,18,26,22,{rad:6,f:'#F2ECDD',sw:2,sc:'ink'}), p(0,-23,5,5,{rad:50,f:'#111111'}),
@@ -913,8 +913,8 @@ function boxFor(i) {
         const sp = parseFloat(getComputedStyle(document.querySelector('#hero .hero-sub')).paddingBottom) || 0;
         return { cx: w / 2, cy: (sub.bottom - sp + ft.top) / 2, S: 270 };
       }
-      const en = document.querySelector('#hero .hero-en').getBoundingClientRect(), S = 150;
-      return { cx: kr.right - 24 - S * .37, cy: en.top + en.height / 2, S };
+      const en = document.querySelector('#hero .hero-en').getBoundingClientRect(), S = 124;
+      return { cx: kr.right - 14 - S * .5, cy: en.top + en.height / 2, S };
     }
     return { cx: w * .8, cy: h * .45, S: 360 };
   }
